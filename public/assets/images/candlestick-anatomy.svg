@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="Annotated candlestick anatomy: high, open, close, low, bullish and bearish candles">
+  <defs>
+    <pattern id="cgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(135,147,162,0.10)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="420" fill="url(#cgrid)"/>
+
+  <!-- price axis -->
+  <g stroke="rgba(135,147,162,0.35)" stroke-width="1">
+    <line x1="70" y1="40" x2="70" y2="380"/>
+    <line x1="70" y1="40" x2="650" y2="40" stroke-dasharray="5 6"/>
+    <line x1="70" y1="150" x2="650" y2="150" stroke-dasharray="5 6"/>
+    <line x1="70" y1="260" x2="650" y2="260" stroke-dasharray="5 6"/>
+    <line x1="70" y1="380" x2="650" y2="380"/>
+  </g>
+  <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#8793A2">
+    <text x="12" y="44">42100</text>
+    <text x="12" y="154">41850</text>
+    <text x="12" y="264">41600</text>
+    <text x="12" y="384">41350</text>
+    <text x="620" y="404">T — TIME →</text>
+  </g>
+
+  <!-- BULLISH candle -->
+  <g stroke="#00D19A" stroke-width="2.5">
+    <line x1="200" y1="60" x2="200" y2="360"/>
+    <rect x="178" y="180" width="44" height="130" fill="rgba(0,209,154,0.16)"/>
+  </g>
+  <!-- BEARISH candle -->
+  <g stroke="#FF536C" stroke-width="2.5">
+    <line x1="330" y1="80" x2="330" y2="350"/>
+    <rect x="308" y="140" width="44" height="150" fill="rgba(255,83,108,0.16)"/>
+  </g>
+  <!-- smaller continuation candles -->
+  <g stroke="#00D19A" stroke-width="2">
+    <line x1="440" y1="120" x2="440" y2="330"/><rect x="424" y="200" width="32" height="90" fill="rgba(0,209,154,0.14)"/>
+  </g>
+  <g stroke="#FF536C" stroke-width="2">
+    <line x1="530" y1="100" x2="530" y2="320"/><rect x="514" y="160" width="32" height="110" fill="rgba(255,83,108,0.14)"/>
+  </g>
+  <g stroke="#00D19A" stroke-width="2">
+    <line x1="610" y1="90" x2="610" y2="280"/><rect x="594" y="140" width="32" height="100" fill="rgba(0,209,154,0.14)"/>
+  </g>
+
+  <!-- anatomy callouts -->
+  <g stroke="#36D9FF" stroke-width="1.3" fill="none">
+    <path d="M 200 60 L 140 30 H 96"/>
+    <path d="M 178 180 L 120 150 H 84"/>
+    <path d="M 222 310 L 282 330 H 330"/>
+    <path d="M 200 360 L 150 396 H 108"/>
+    <path d="M 352 140 L 420 96 H 470"/>
+    <path d="M 308 290 L 260 320 H 220"/>
+  </g>
+  <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" fill="#D7DEE8">
+    <text x="100" y="26">HIGH — UPPER WICK</text>
+    <text x="88" y="146" fill="#00D19A">OPEN (BULLISH)</text>
+    <text x="336" y="334" fill="#00D19A">CLOSE (BULLISH)</text>
+    <text x="112" y="400">LOW — LOWER WICK</text>
+    <text x="476" y="92" fill="#FF536C">OPEN (BEARISH)</text>
+    <text x="226" y="324" fill="#FF536C">CLOSE (BEARISH)</text>
+  </g>
+  <text x="640" y="30" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#8793A2" text-anchor="end">OHLC ANATOMY — MODULE M-01</text>
+</svg>

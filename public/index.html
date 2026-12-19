@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Token Club — The Future Is an Interconnected Financial Frontier</title>
+    <meta name="description" content="A premium physical token-art collectible connected to a private digital club: blockchain research, financial-market education and a members-only knowledge library.">
+    <meta property="og:title" content="Tesla Token Club — The Future Is an Interconnected Financial Frontier">
+    <meta property="og:description" content="Own the artifact. Enter the club. Physical token art meets digital research membership.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <noscript>
+        <style>
+            .stage-canvas-wrap, .scene-journey, .stage-rail,
+            .stage-loader, .market-ribbon { display: none !important; }
+            .stage { height: auto !important; min-height: 0 !important; }
+            .stage-fallback { display: flex; }
+            .chapters-static { display: block; }
+        </style>
+    </noscript>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "/assets/vendor/three/three.module.js",
+                "three/addons/": "/assets/vendor/three/jsm/"
+            }
+        }
+    </script>
+    <script src="/assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="/assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/vendor/lenis/lenis.min.js" defer></script>
+</head>
+<body data-page="home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" data-header>
+        <div class="header-inner">
+            <a href="/index.html" class="brand" aria-label="Tesla Token Club — home">
+                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <g fill="none" stroke="#D7DEE8" stroke-width="3" stroke-linecap="round">
+                        <path d="M 46.3 54.9 A 27 27 0 0 1 7.0 21.9"/>
+                        <path d="M 17.7 9.1 A 27 27 0 0 1 57.0 42.1"/>
+                    </g>
+                    <g fill="#36D9FF">
+                        <circle cx="51.1" cy="51.1" r="3"/><circle cx="12.9" cy="12.9" r="3"/>
+                    </g>
+                    <g fill="#F5F7FA">
+                        <rect x="29.4" y="24" width="5.2" height="22"/>
+                        <polygon points="16,28.6 48,22.6 48,28.4 16,34.4"/>
+                    </g>
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name">TESLA <b>TOKEN CLUB</b></span>
+                    <span class="brand-sub">PHYSICAL ARTIFACT · DIGITAL FRONTIER</span>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="/index.html" data-nav="home">Artifact</a>
+                <a href="/markets.html" data-nav="markets">Markets</a>
+                <a href="/membership.html" data-nav="membership">Membership</a>
+                <a href="/library.html" data-nav="library">Research</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/login.html" class="btn btn--ghost btn--small" data-auth-login>Sign in</a>
+                <a href="/register.html" class="btn btn--primary btn--small" data-auth-register>Register</a>
+            </div>
+            <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu>
+        <nav aria-label="Mobile">
+            <a href="/index.html"><span class="idx">01</span>Artifact</a>
+            <a href="/markets.html"><span class="idx">02</span>Markets</a>
+            <a href="/membership.html"><span class="idx">03</span>Membership</a>
+            <a href="/library.html"><span class="idx">04</span>Research</a>
+        </nav>
+        <div class="mobile-auth">
+            <a href="/login.html" class="btn btn--outline" data-auth-login>Sign in</a>
+            <a href="/register.html" class="btn btn--primary" data-auth-register>Register</a>
+        </div>
+    </div>
+
+    <main id="main-content" class="landing">
+
+        <!-- ================================================================
+             THE CINEMATIC FRONTIER — a nine-scene scroll-driven film
+             Canvas fixed behind; each scene track pins its chapter while
+             the camera travels through the world.
+             ================================================================ -->
+        <section class="stage" data-stage aria-label="Cinematic journey — twelve scenes through a futuristic financial metropolis with real US equity, Tesla and digital-asset valuations in dollars and rupees. Scroll to advance.">
+
+            <div class="stage-canvas-wrap" aria-hidden="true">
+                <canvas id="stage-canvas"></canvas>
+            </div>
+
+            <!-- static poster: no-WebGL / reduced-motion / no-JS presentation -->
+            <div class="stage-fallback" aria-hidden="true">
+                <div class="fallback-skyline" aria-hidden="true">
+                    <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+                        <defs>
+                            <linearGradient id="fb-sky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#05070c"/>
+                                <stop offset="0.72" stop-color="#070b14"/>
+                                <stop offset="1" stop-color="#0b1220"/>
+                            </linearGradient>
+                            <linearGradient id="fb-glow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#36D9FF" stop-opacity="0"/>
+                                <stop offset="1" stop-color="#36D9FF" stop-opacity="0.22"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="1200" height="420" fill="url(#fb-sky)"/>
+                        <g fill="#0a0e17">
+                            <rect x="40" y="180" width="70" height="240"/><rect x="130" y="120" width="52" height="300"/>
+                            <rect x="200" y="220" width="90" height="200"/><rect x="310" y="60" width="64" height="360"/>
+                            <rect x="392" y="170" width="46" height="250"/><rect x="460" y="110" width="78" height="310"/>
+                            <rect x="700" y="150" width="60" height="270"/><rect x="780" y="90" width="72" height="330"/>
+                            <rect x="870" y="200" width="52" height="220"/><rect x="940" y="130" width="88" height="290"/>
+                            <rect x="1050" y="230" width="60" height="190"/><rect x="1130" y="170" width="46" height="250"/>
+                        </g>
+                        <g fill="#36D9FF" opacity="0.5">
+                            <rect x="318" y="90" width="3" height="6"/><rect x="330" y="120" width="3" height="6"/>
+                            <rect x="480" y="140" width="3" height="6"/><rect x="500" y="180" width="3" height="6"/>
+                            <rect x="800" y="110" width="3" height="6"/><rect x="968" y="160" width="3" height="6"/>
+                        </g>
+                        <rect y="300" width="1200" height="120" fill="url(#fb-glow)"/>
+                        <g stroke="#36D9FF" stroke-opacity="0.35" stroke-width="1">
+                            <line x1="0" y1="420" x2="1200" y2="420"/>
+                            <line x1="560" y1="420" x2="560" y2="330"/><line x1="640" y1="420" x2="640" y2="330"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="fallback-content">
+                    <p class="scene-eyebrow">TESLA TOKEN CLUB</p>
+                    <p class="scene-sub">DIGITAL ASSETS · FINANCIAL TECHNOLOGY · RESEARCH</p>
+                    <h1 class="display-hero">THE FUTURE IS AN<br><span class="accent-cyan">INTERCONNECTED FINANCIAL FRONTIER.</span></h1>
+                    <p class="scene-copy">Explore digital assets, emerging technologies and financial markets through an exclusive physical collectible and its connected research community.</p>
+                    <!-- static monument figures: readable without WebGL / motion / JS -->
+                    <dl class="fallback-figures mono">
+                        <div><dt>US EQUITY MARKET</dt><dd>$78.74 TRILLION · ₹7,467.05 LAKH CRORE</dd></div>
+                        <div><dt>TESLA, INC.</dt><dd>$1.575 TRILLION · ₹149.36 LAKH CRORE</dd></div>
+                        <div><dt>DIGITAL ASSETS</dt><dd>$2.646 TRILLION · ₹250.97 LAKH CRORE</dd></div>
+                        <div><dt>USD / INR</dt><dd>₹94.83 · 04 NOV 2026</dd></div>
+                    </dl>
+                    <div class="scene-cta">
+                        <a class="btn btn--primary" href="#observatory">Enter the Observatory</a>
+                        <a class="btn btn--outline" href="/register.html">Enter the Club</a>
+                    </div>
+                    <span class="fallback-note">CINEMATIC EXPERIENCE UNAVAILABLE — STATIC PRESENTATION</span>
+                </div>
+            </div>
+
+            <div class="stage-vignette" aria-hidden="true"></div>
+            <div class="stage-grain" aria-hidden="true"></div>
+
+            <!-- the nine scenes: each track pins its chapter over the fixed canvas -->
+            <div class="scene-journey">
+
+                <!-- SCENE 01 — ARRIVAL: the opening statement, with the three headline
+                     valuations held calm and quiet in a slim architectural strip below -->
+                <div class="scene-track" data-track="arrival" style="--screens:1.7">
+                    <div class="scene-chapter scene-chapter--hero" data-align="center">
+                        <div class="scene-inner scene-inner--hero">
+                            <p class="scene-eyebrow">TESLA TOKEN CLUB</p>
+                            <p class="scene-sub">DIGITAL ASSETS&nbsp;·&nbsp;FINANCIAL TECHNOLOGY&nbsp;·&nbsp;RESEARCH</p>
+                            <h1 class="display-hero">
+                                <span class="hw">THE</span> <span class="hw">FUTURE</span> <span class="hw">IS</span> <span class="hw">AN</span><br>
+                                <span class="hw">INTERCONNECTED</span><br>
+                                <span class="hw accent-cyan">FINANCIAL</span> <span class="hw accent-cyan">FRONTIER.</span>
+                            </h1>
+                            <p class="scene-copy">Explore digital assets, emerging technologies and financial markets through an exclusive physical collectible and its connected research community.</p>
+                            <div class="hero-strip" data-mkt-anim-group role="list" aria-label="Financial highlights — headline market capitalizations">
+                                <article class="hs-cell" role="listitem" data-mkt-scope="us_equities">
+                                    <p class="hs-label mono">GLOBAL US EQUITY MARKETS</p>
+                                    <p class="hs-value mono"><span data-mkt-path="us_equities.total_market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">78.74</span><span class="hs-unit">TRILLION</span></p>
+                                    <p class="hs-inr mono"><span data-mkt-path="us_equities.total_market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">7,467.05</span> LAKH CRORE</p>
+                                    <p class="hs-src mono" data-mkt-src="us_equities">SIBLIS RESEARCH · 30 SEP 2026</p>
+                                </article>
+                                <article class="hs-cell hs-cell--tesla" role="listitem" data-mkt-scope="tesla">
+                                    <p class="hs-label mono">TESLA INC. / TSLA</p>
+                                    <p class="hs-value mono"><span data-mkt-path="tesla.market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">1.575</span><span class="hs-unit">TRILLION</span></p>
+                                    <p class="hs-inr mono"><span data-mkt-path="tesla.market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">149.36</span> LAKH CRORE</p>
+                                    <p class="hs-src mono">SHARE <span data-mkt-path="tesla.share_price_usd" data-mkt-fmt="usd2">$398.50</span> · <span class="neg" data-mkt-path="tesla.daily_change_pct" data-mkt-fmt="pct">−1.32%</span></p>
+                                </article>
+                                <article class="hs-cell" role="listitem" data-mkt-scope="crypto">
+                                    <p class="hs-label mono">GLOBAL DIGITAL ASSETS</p>
+                                    <p class="hs-value mono"><span data-mkt-path="crypto.total_market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">2.646</span><span class="hs-unit">TRILLION</span></p>
+                                    <p class="hs-inr mono"><span data-mkt-path="crypto.total_market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">250.97</span> LAKH CRORE</p>
+                                    <p class="hs-src mono">24H <span class="pos" data-mkt-path="crypto.market_cap_change_24h_pct" data-mkt-fmt="pct">+0.34%</span> · COINGECKO</p>
+                                </article>
+                            </div>
+                            <div class="scene-cta scene-cta--hero">
+                                <a class="btn btn--ghost btn--small" href="/register.html">Enter the Club</a>
+                                <a class="btn btn--outline btn--small" href="#observatory" data-scroll-to="#observatory">Enter the Observatory</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 02 — THE FINANCIAL METROPOLIS -->
+                <div class="scene-track" data-track="metropolis" style="--screens:2.9">
+                    <div class="scene-chapter" data-align="right">
+                        <div class="scene-inner">
+                            <p class="scene-no">01 // THE FINANCIAL METROPOLIS</p>
+                            <h2 class="scene-title">AN ENGINEERING<br>CIVILIZATION BUILT<br>AROUND MARKETS.</h2>
+                            <p class="scene-copy">The camera descends into the city behind the numbers you just read — exchange architecture, luminous data pathways and holographic market systems, a metropolis where the financial infrastructure is the city itself. Ahead, its greatest structures hold the valuations in monumental detail.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 03 — THE GLOBAL EQUITY SYSTEM · monumental data -->
+                <div class="scene-track" data-track="equity" style="--screens:2.6">
+                    <div class="scene-chapter scene-chapter--data" data-align="center">
+                        <div class="scene-inner scene-inner--monument" data-mkt-scope="us_equities" data-mkt-anim-group>
+                            <p class="scene-no">02 // THE GLOBAL EQUITY SYSTEM</p>
+                            <h2 class="scene-title scene-title--data">THE FULL WEIGHT<br>OF U.S. EQUITY.</h2>
+                            <div class="monument">
+                                <p class="monument-label mono">TOTAL US EQUITY MARKET CAPITALIZATION</p>
+                                <div class="monument-figure monument-figure--usd">
+                                    <span class="monument-cur mono">USD</span>
+                                    <span class="monument-value mono"><span data-mkt-path="us_equities.total_market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">78.74</span><span class="monument-unit">TRILLION</span></span>
+                                </div>
+                                <div class="monument-figure monument-figure--inr">
+                                    <span class="monument-cur mono">INR</span>
+                                    <span class="monument-value mono"><span data-mkt-path="us_equities.total_market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">7,467.05</span><span class="monument-unit">LAKH CRORE</span></span>
+                                </div>
+                                <p class="monument-full mono">
+                                    <span data-mkt-path="us_equities.total_market_cap_usd" data-mkt-fmt="usd">$78,737,915,500,000</span>
+                                    <span class="msep">/</span>
+                                    <span data-mkt-path="us_equities.total_market_cap_inr" data-mkt-fmt="inr">₹7,46,70,51,39,92,19,622</span>
+                                </p>
+                                <ul class="metric-row" aria-label="US market indicators">
+                                    <li><span>S&amp;P 500</span><b class="mono" data-mkt-path="indices.0.level" data-mkt-fmt="num2">7,568.92</b><em class="pos" data-mkt-path="indices.0.change_pct" data-mkt-fmt="pct">+0.36%</em></li>
+                                    <li><span>NASDAQ</span><b class="mono" data-mkt-path="indices.1.level" data-mkt-fmt="num2">25,372.01</b><em class="pos" data-mkt-path="indices.1.change_pct" data-mkt-fmt="pct">+0.83%</em></li>
+                                    <li><span>DOW JONES</span><b class="mono" data-mkt-path="indices.2.level" data-mkt-fmt="num2">51,786.72</b><em class="neg" data-mkt-path="indices.2.change_pct" data-mkt-fmt="pct">−0.38%</em></li>
+                                    <li><span>VIX</span><b class="mono" data-mkt-path="indices.3.level" data-mkt-fmt="num2">20.83</b><em class="neg msub-inline" data-mkt-path="indices.3.change_pct" data-mkt-fmt="pct">−1.51%</em></li>
+                                    <li><span>US 10-YEAR</span><b class="mono" data-mkt-path="indices.4.level" data-mkt-fmt="yield">4.939%</b><em class="msub-inline dim">TREASURY YIELD</em></li>
+                                    <li><span>STRAITS TIMES · SGX</span><b class="mono" data-mkt-path="indices.5.level" data-mkt-fmt="num2">4,705.00</b><em class="pos" data-mkt-path="indices.5.change_pct" data-mkt-fmt="pct">+0.34%</em></li>
+                                </ul>
+                                <p class="scene-mono dim mkt-src">SIBLIS RESEARCH · 30 SEP 2026 — U.S.-DOMICILED · NYSE + NASDAQ + OTCQX · INDICES CLOSE 03 NOV 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 04 — THE TESLA VALUATION · monumental data -->
+                <div class="scene-track" data-track="tesla" style="--screens:2.7">
+                    <div class="scene-chapter scene-chapter--data" data-align="center">
+                        <div class="scene-inner scene-inner--monument" data-mkt-scope="tesla" data-mkt-anim-group>
+                            <p class="scene-no">03 // THE TESLA VALUATION</p>
+                            <h2 class="scene-title scene-title--data">ONE COMPANY,<br>READ AT THE SCALE<br>OF A NATION'S MARKET.</h2>
+                            <div class="monument monument--tesla">
+                                <p class="monument-label mono">TESLA, INC. — MARKET CAPITALIZATION · NASDAQ: TSLA</p>
+                                <div class="monument-figure monument-figure--usd">
+                                    <span class="monument-cur mono">USD</span>
+                                    <span class="monument-value mono"><span data-mkt-path="tesla.market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">1.575</span><span class="monument-unit">TRILLION</span></span>
+                                </div>
+                                <div class="monument-figure monument-figure--inr">
+                                    <span class="monument-cur mono">INR</span>
+                                    <span class="monument-value mono"><span data-mkt-path="tesla.market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">149.36</span><span class="monument-unit">LAKH CRORE</span></span>
+                                </div>
+                                <p class="monument-full mono">
+                                    <span data-mkt-path="tesla.market_cap_usd" data-mkt-fmt="usd">$1,575,000,000,000</span>
+                                    <span class="msep">/</span>
+                                    <span data-mkt-path="tesla.market_cap_inr" data-mkt-fmt="inr">₹14,93,63,94,84,75,000</span>
+                                </p>
+                                <ul class="metric-row metric-row--tesla" aria-label="Tesla market data">
+                                    <li><span>SHARE PRICE</span><b class="mono" data-mkt-path="tesla.share_price_usd" data-mkt-fmt="usd2">$398.50</b><em class="msub-inline"><span class="inrsub" data-mkt-path="tesla.share_price_inr" data-mkt-fmt="inr2">₹37,791.45</span> · <span class="neg" data-mkt-path="tesla.daily_change_pct" data-mkt-fmt="pct">−1.32%</span></em></li>
+                                    <li><span>52-WEEK RANGE</span><b class="mono mono--sm"><span data-mkt-path="tesla.week52_low" data-mkt-fmt="num2">297.38</span> – <span data-mkt-path="tesla.week52_high" data-mkt-fmt="num2">498.83</span></b><em class="msub-inline dim">LOW · HIGH · USD</em></li>
+                                    <li><span>P/E RATIO</span><b class="mono" data-mkt-path="tesla.pe_ratio" data-mkt-fmt="num2">443.63</b><em class="msub-inline dim">TRAILING TWELVE MONTHS</em></li>
+                                    <li><span>VOLUME</span><b class="mono" data-mkt-path="tesla.volume" data-mkt-fmt="num">23,895,558</b><em class="msub-inline dim">SHARES · 03 NOV 2026</em></li>
+                                </ul>
+                                <p class="scene-mono dim mkt-src" data-mkt-src="tesla">CNBC · NASDAQ: TSLA · CLOSE 03 NOV 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 05 — THE CRYPTOCURRENCY ECONOMY · monumental data + replay chart -->
+                <div class="scene-track" data-track="crypto" style="--screens:3.0">
+                    <div class="scene-chapter scene-chapter--data" data-align="center">
+                        <div class="scene-inner scene-inner--monument scene-inner--chart" data-mkt-scope="crypto" data-mkt-anim-group>
+                            <p class="scene-no">04 // THE DIGITAL ASSET ECONOMY</p>
+                            <p class="scene-kicker mono">A MARKET THAT NEVER SLEEPS — MEASURED ANYWAY.</p>
+                            <div class="monument monument--crypto">
+                                <p class="monument-label mono">GLOBAL CRYPTOCURRENCY MARKET CAPITALIZATION</p>
+                                <div class="monument-figure monument-figure--usd">
+                                    <span class="monument-cur mono">USD</span>
+                                    <span class="monument-value mono"><span data-mkt-path="crypto.total_market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">2.646</span><span class="monument-unit">TRILLION</span></span>
+                                </div>
+                                <div class="monument-figure monument-figure--inr">
+                                    <span class="monument-cur mono">INR</span>
+                                    <span class="monument-value mono"><span data-mkt-path="crypto.total_market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">250.97</span><span class="monument-unit">LAKH CRORE</span></span>
+                                </div>
+                                <p class="monument-full mono">
+                                    <span data-mkt-path="crypto.total_market_cap_usd" data-mkt-fmt="usd">$2,646,361,018,079</span>
+                                    <span class="msep">/</span>
+                                    <span data-mkt-path="crypto.total_market_cap_inr" data-mkt-fmt="inr">₹25,09,65,67,03,17,810</span>
+                                    <em class="pos" data-mkt-path="crypto.market_cap_change_24h_pct" data-mkt-fmt="pct">+0.34%</em>
+                                </p>
+                                <ul class="metric-row metric-row--crypto" aria-label="Digital asset market data">
+                                    <li><span>24H VOLUME</span><b class="mono" data-mkt-path="crypto.volume_24h_usd" data-mkt-fmt="usdc">$75.88B</b><em class="msub-inline"><span data-mkt-path="crypto.volume_24h_inr" data-mkt-fmt="lcval">7.20</span> LAKH CRORE</em></li>
+                                    <li><span>BITCOIN</span><b class="mono" data-mkt-path="crypto.btc.price_usd" data-mkt-fmt="usd">$78,256</b><em class="msub-inline"><span data-mkt-path="crypto.btc.price_inr" data-mkt-fmt="inr">₹74,21,349</span> · <span class="pos" data-mkt-path="crypto.btc.change_24h_pct" data-mkt-fmt="pct">+2.23%</span></em></li>
+                                    <li><span>BTC DOMINANCE</span><b class="mono"><span data-mkt-path="crypto.btc.dominance_pct" data-mkt-fmt="num2">59.34</span>%</b><em class="msub-inline dim">OF TOTAL MARKET</em></li>
+                                    <li><span>ETHEREUM</span><b class="mono" data-mkt-path="crypto.eth.price_usd" data-mkt-fmt="usd2">$2,315.77</b><em class="msub-inline"><span data-mkt-path="crypto.eth.price_inr" data-mkt-fmt="inr2">₹2,19,614.32</span> · <span class="pos" data-mkt-path="crypto.eth.change_24h_pct" data-mkt-fmt="pct">+2.83%</span></em></li>
+                                    <li><span>ETH DOMINANCE</span><b class="mono"><span data-mkt-path="crypto.eth.dominance_pct" data-mkt-fmt="num2">10.68</span>%</b><em class="msub-inline dim">OF TOTAL MARKET</em></li>
+                                    <li><span>TRACKED ASSETS</span><b class="mono" data-mkt-path="crypto.active_assets" data-mkt-fmt="num">22,757</b><em class="msub-inline dim">COINGECKO · 04 NOV 2026</em></li>
+                                </ul>
+                                <p class="scene-mono dim mkt-src">COINGECKO · 04 NOV 2026 · 08:52 UTC · STABLECOINS BELOW IN “THE FRONTIER, MEASURED”</p>
+                            </div>
+                            <figure class="chart-holo" data-chart="btc_usd">
+                                <header class="chart-head mono">
+                                    <span class="chart-flag">ACCELERATED HISTORICAL MARKET REPLAY</span>
+                                    <span class="chart-inst">BTC/USD · <span data-mkt-path="charts.btc_usd.interval_label">4-HOUR</span> CANDLES</span>
+                                    <span class="chart-src dim">COINGECKO · DATA THROUGH <span data-mkt-path="charts.btc_usd.data_through_label">04 NOV 2026 · 08:00 UTC</span> · NOT A LIVE FEED</span>
+                                </header>
+                                <div class="chart-body"><canvas aria-label="Accelerated replay of Bitcoin's recorded 4-hour candlestick history" role="img"></canvas></div>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 06 — THE EXHIBITION -->
+                <div class="scene-track" data-track="exhibition" style="--screens:2.0">
+                    <div class="scene-chapter" data-align="left">
+                        <div class="scene-inner">
+                            <p class="scene-no">05 // THE EXHIBITION</p>
+                            <h2 class="scene-title">AT THE CENTRE —<br>A PHYSICAL ARTIFACT.</h2>
+                            <p class="scene-copy">The avenue opens into a vaulted exhibition chamber. Under a column of light, on a monumental circular platform, the collectible waits.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 07 — THE ORBIT -->
+                <div class="scene-track" data-track="orbit" style="--screens:2.5">
+                    <div class="scene-chapter" data-align="left">
+                        <div class="scene-inner scene-inner--quiet">
+                            <p class="scene-no">06 // THE ORBIT</p>
+                            <h2 class="scene-title">PRECISION,<br>READ AT EVERY<br>ANGLE.</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 08 — PHYSICAL → DIGITAL -->
+                <div class="scene-track" data-track="translation" style="--screens:2.5">
+                    <div class="scene-chapter" data-align="right">
+                        <div class="scene-inner">
+                            <p class="scene-no">07 // PHYSICAL → DIGITAL</p>
+                            <h2 class="scene-title">METAL<br>BECOMES<br>NETWORK.</h2>
+                            <p class="scene-copy">Surface detail illuminates. The silhouette is traced in light. Geometry resolves into points and pathways — and the camera follows.</p>
+                            <ul class="scan-lines" aria-label="Translation stages">
+                                <li>SCANNING SURFACE</li>
+                                <li>TRACING GEOMETRY</li>
+                                <li>RESOLVING NETWORK</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 09 — TECHNOLOGY -->
+                <div class="scene-track" data-track="technology" style="--screens:1.7">
+                    <div class="scene-chapter" data-align="left">
+                        <div class="scene-inner">
+                            <p class="scene-no">08 // TECHNOLOGY</p>
+                            <h2 class="scene-title">BLOCKCHAIN,<br>CRYPTOGRAPHY,<br>DECENTRALIZED SYSTEMS.</h2>
+                            <p class="scene-copy">An architecture of consensus — how distributed ledgers reach finality, what cryptography guarantees, and where decentralized infrastructure genuinely improves on what came before.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 10 — MARKETS -->
+                <div class="scene-track" data-track="markets" style="--screens:1.9">
+                    <div class="scene-chapter scene-chapter--data scene-chapter--markets" data-align="right">
+                        <div class="scene-inner scene-inner--marketlab">
+                            <p class="scene-no">09 // MARKETS</p>
+                            <h2 class="scene-title">STRUCTURE,<br>NOT NOISE.</h2>
+                            <p class="scene-copy">A science-fiction exchange — price action, market depth and analytical structure across digital assets and global equities, read as architecture.</p>
+                            <figure class="chart-holo chart-holo--lab" data-chart="tsla">
+                                <header class="chart-head mono">
+                                    <span class="chart-flag">ACCELERATED HISTORICAL MARKET REPLAY</span>
+                                    <span class="chart-inst">TSLA · <span data-mkt-path="charts.tsla.interval_label">DAILY</span> CANDLES + VOLUME</span>
+                                    <span class="chart-src dim">YAHOO FINANCE · DATA THROUGH <span data-mkt-path="charts.tsla.data_through_label">29 OCT 2026</span> · NOT A LIVE FEED</span>
+                                </header>
+                                <div class="chart-body"><canvas aria-label="Accelerated replay of Tesla's recorded daily candlestick history with volume" role="img"></canvas></div>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 11 — RESEARCH -->
+                <div class="scene-track" data-track="research" style="--screens:1.5">
+                    <div class="scene-chapter" data-align="left">
+                        <div class="scene-inner">
+                            <p class="scene-no">10 // RESEARCH</p>
+                            <h2 class="scene-title">A LIBRARY<br>OF THE FRONTIER.</h2>
+                            <p class="scene-copy">Technical documentation, original research and structured learning — a knowledge archive built for the members of the club.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCENE 12 — THE COLLECTION (finale) -->
+                <div class="scene-track" data-track="finale" style="--screens:2.2">
+                    <div class="scene-chapter" data-align="center">
+                        <div class="scene-inner scene-inner--wide">
+                            <p class="scene-no">11 // THE COLLECTION</p>
+                            <h2 class="display-hero display-hero--finale">PHYSICAL ART.<br>DIGITAL FRONTIER.<br><span class="accent-champagne">ONE CONNECTED CLUB.</span></h2>
+                            <p class="scene-copy">Discover a collectible connected to an exclusive community exploring the technologies and financial systems shaping tomorrow.</p>
+                            <div class="scene-cta">
+                                <a class="btn btn--primary btn--large" href="/membership.html">Explore Membership</a>
+                                <a class="btn btn--outline btn--large" href="#collection" data-scroll-to="#collection">Discover the Collection</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-rail" aria-hidden="true">
+                <div class="rail-item is-active" data-goto="arrival"><span class="rail-bar"></span>01 ARRIVAL</div>
+                <div class="rail-item" data-goto="metropolis"><span class="rail-bar"></span>02 METROPOLIS</div>
+                <div class="rail-item" data-goto="equity"><span class="rail-bar"></span>03 EQUITY</div>
+                <div class="rail-item" data-goto="tesla"><span class="rail-bar"></span>04 TESLA</div>
+                <div class="rail-item" data-goto="crypto"><span class="rail-bar"></span>05 DIGITAL ASSETS</div>
+                <div class="rail-item" data-goto="exhibition"><span class="rail-bar"></span>06 EXHIBITION</div>
+                <div class="rail-item" data-goto="orbit"><span class="rail-bar"></span>07 ORBIT</div>
+                <div class="rail-item" data-goto="translation"><span class="rail-bar"></span>08 TRANSLATION</div>
+                <div class="rail-item" data-goto="technology"><span class="rail-bar"></span>09 TECHNOLOGY</div>
+                <div class="rail-item" data-goto="markets"><span class="rail-bar"></span>10 MARKETS</div>
+                <div class="rail-item" data-goto="research"><span class="rail-bar"></span>11 RESEARCH</div>
+                <div class="rail-item" data-goto="finale"><span class="rail-bar"></span>12 COLLECTION</div>
+            </div>
+
+            <!-- the market data ribbon: a continuous architectural information strip -->
+            <div class="market-ribbon" data-market-ribbon aria-hidden="true">
+                <div class="mr-track mono">
+                    <span class="mr-item"><b>USD/INR</b><span data-mkt-path="fx.usd_inr" data-mkt-fmt="fx">₹94.83</span><em data-mkt-path="fx.as_of_label">04 NOV 2026 · 00:02 UTC</em></span>
+                    <span class="mr-item"><b>S&amp;P 500</b><span data-mkt-path="indices.0.level" data-mkt-fmt="num2">7,568.92</span><em class="pos" data-mkt-path="indices.0.change_pct" data-mkt-fmt="pct">+0.36%</em></span>
+                    <span class="mr-item"><b>NASDAQ</b><span data-mkt-path="indices.1.level" data-mkt-fmt="num2">25,372.01</span><em class="pos" data-mkt-path="indices.1.change_pct" data-mkt-fmt="pct">+0.83%</em></span>
+                    <span class="mr-item"><b>DOW JONES</b><span data-mkt-path="indices.2.level" data-mkt-fmt="num2">51,786.72</span><em class="neg" data-mkt-path="indices.2.change_pct" data-mkt-fmt="pct">−0.38%</em></span>
+                    <span class="mr-item"><b>VIX</b><span data-mkt-path="indices.3.level" data-mkt-fmt="num2">20.83</span></span>
+                    <span class="mr-item"><b>US 10Y</b><span data-mkt-path="indices.4.level" data-mkt-fmt="yield">4.939%</span></span>
+                    <span class="mr-item"><b>STRAITS TIMES</b><span data-mkt-path="indices.5.level" data-mkt-fmt="num2">4,705.00</span><em data-mkt-path="indices.5.change_pct" data-mkt-fmt="pct">+0.34%</em></span>
+                    <span class="mr-item"><b>TSLA</b><span data-mkt-path="tesla.share_price_usd" data-mkt-fmt="usd2">$398.50</span><em class="neg" data-mkt-path="tesla.daily_change_pct" data-mkt-fmt="pct">−1.32%</em></span>
+                    <span class="mr-item"><b>BTC</b><span data-mkt-path="crypto.btc.price_usd" data-mkt-fmt="usd">$78,256</span><em class="pos" data-mkt-path="crypto.btc.change_24h_pct" data-mkt-fmt="pct">+2.23%</em></span>
+                    <span class="mr-item"><b>ETH</b><span data-mkt-path="crypto.eth.price_usd" data-mkt-fmt="usd2">$2,315.77</span><em class="pos" data-mkt-path="crypto.eth.change_24h_pct" data-mkt-fmt="pct">+2.83%</em></span>
+                    <span class="mr-item"><b>FX SOURCE</b><span>EXCHANGERATE-API</span></span>
+                </div>
+            </div>
+
+            <div class="stage-loader" data-stage-loader aria-hidden="true">
+                <div class="load-bar"><i></i></div>
+                <span class="mono">ENTERING THE FRONTIER</span>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             THE GLOBAL CAPITAL OBSERVATORY — the financial intelligence chamber
+             Immediate highlights live in the opening viewport; here the full
+             dataset unfolds: proportional market comparison, US equity detail,
+             the Tesla valuation profile, the digital-asset economy with its
+             dominance structure, and currency/macro instrumentation.
+             Every rupee derives from the single snapshot FX rate.
+             ================================================================ -->
+        <section class="section market-constellation" id="observatory" data-market-constellation data-market-root data-observatory aria-label="The Global Capital Observatory — reference market data in US dollars and Indian rupees">
+            <div class="mc-backdrop" aria-hidden="true">
+                <div class="mc-mesh"></div>
+                <div class="mc-beam"></div>
+            </div>
+
+            <div class="container mc-inner">
+
+                <header class="mc-head">
+                    <p class="eyebrow">Global Capital Observatory // Reference Data</p>
+                    <h2 class="display-section">THE GLOBAL CAPITAL<br><span class="accent-cyan">OBSERVATORY.</span></h2>
+                    <p class="lede">A view into the scale, structure and movement of the world's financial and digital-asset markets — the United States equity market, Tesla, Inc., and the global digital-asset economy. Every figure is written twice: in US dollars with three-digit grouping, and in Indian rupees with lakh-and-crore grouping, exactly as each system writes its own numbers.</p>
+                    <div class="mc-fx-row">
+                        <div class="mc-fx mono" data-mkt-scope="fx">
+                            <span class="mc-fx-label">USD / INR</span>
+                            <span class="mc-fx-rate" data-mkt-path="fx.usd_inr" data-mkt-fmt="fx">₹94.83</span>
+                            <span class="mc-fx-asof">PER $1 · <span data-mkt-path="fx.as_of_label">04 NOV 2026 · 00:02 UTC</span> · EXCHANGERATE-API</span>
+                        </div>
+                        <p class="mc-snapshot mono">GLOBAL FINANCIAL SNAPSHOT — DATA AS OF <span data-mkt-path="snapshot_date">2026-11-04</span> · US EQUITY FIGURES = LAST COMPLETED SESSION · CRYPTO = CONTINUOUS MARKET</p>
+                    </div>
+                </header>
+
+                <div class="mc-ticker" aria-hidden="true">
+                    <div class="mc-ticker-inner">
+                        <div class="mc-ticker-track">
+                            <span class="mt-item"><b>S&amp;P 500</b><span class="mt-val"><span data-mkt-path="indices.0.level" data-mkt-fmt="num2">7,568.92</span> <em class="pos" data-mkt-path="indices.0.change_pct" data-mkt-fmt="pct">+0.36%</em></span></span>
+                            <span class="mt-item"><b>NASDAQ COMPOSITE</b><span class="mt-val"><span data-mkt-path="indices.1.level" data-mkt-fmt="num2">25,372.01</span> <em class="pos" data-mkt-path="indices.1.change_pct" data-mkt-fmt="pct">+0.83%</em></span></span>
+                            <span class="mt-item"><b>DOW JONES</b><span class="mt-val"><span data-mkt-path="indices.2.level" data-mkt-fmt="num2">51,786.72</span> <em class="neg" data-mkt-path="indices.2.change_pct" data-mkt-fmt="pct">−0.38%</em></span></span>
+                            <span class="mt-item"><b>VIX</b><span class="mt-val" data-mkt-path="indices.3.level" data-mkt-fmt="num2">20.83</span></span>
+                            <span class="mt-item"><b>US 10-YEAR TREASURY</b><span class="mt-val" data-mkt-path="indices.4.level" data-mkt-fmt="yield">4.939%</span></span>
+                            <span class="mt-item"><b>USD → INR</b><span class="mt-val" data-mkt-path="fx.usd_inr" data-mkt-fmt="fx">₹94.83</span></span>
+                            <span class="mt-item"><b>CRYPTO 24H VOLUME</b><span class="mt-val"><span data-mkt-path="crypto.volume_24h_usd" data-mkt-fmt="usd">$75,880,551,427</span>&nbsp;→&nbsp;<span data-mkt-path="crypto.volume_24h_inr" data-mkt-fmt="inr">₹71,96,07,54,11,803</span></span></span>
+                            <span class="mt-item"><b>ETH DOMINANCE</b><span class="mt-val"><span data-mkt-path="crypto.eth.dominance_pct" data-mkt-fmt="num2">10.68</span>%</span></span>
+                        </div>
+                        <div class="mc-ticker-track" aria-hidden="true">
+                            <span class="mt-item"><b>S&amp;P 500</b><span class="mt-val"><span data-mkt-path="indices.0.level" data-mkt-fmt="num2">7,568.92</span> <em class="pos" data-mkt-path="indices.0.change_pct" data-mkt-fmt="pct">+0.36%</em></span></span>
+                            <span class="mt-item"><b>NASDAQ COMPOSITE</b><span class="mt-val"><span data-mkt-path="indices.1.level" data-mkt-fmt="num2">25,372.01</span> <em class="pos" data-mkt-path="indices.1.change_pct" data-mkt-fmt="pct">+0.83%</em></span></span>
+                            <span class="mt-item"><b>DOW JONES</b><span class="mt-val"><span data-mkt-path="indices.2.level" data-mkt-fmt="num2">51,786.72</span> <em class="neg" data-mkt-path="indices.2.change_pct" data-mkt-fmt="pct">−0.38%</em></span></span>
+                            <span class="mt-item"><b>VIX</b><span class="mt-val" data-mkt-path="indices.3.level" data-mkt-fmt="num2">20.83</span></span>
+                            <span class="mt-item"><b>US 10-YEAR TREASURY</b><span class="mt-val" data-mkt-path="indices.4.level" data-mkt-fmt="yield">4.939%</span></span>
+                            <span class="mt-item"><b>USD → INR</b><span class="mt-val" data-mkt-path="fx.usd_inr" data-mkt-fmt="fx">₹94.83</span></span>
+                            <span class="mt-item"><b>CRYPTO 24H VOLUME</b><span class="mt-val"><span data-mkt-path="crypto.volume_24h_usd" data-mkt-fmt="usd">$75,880,551,427</span>&nbsp;→&nbsp;<span data-mkt-path="crypto.volume_24h_inr" data-mkt-fmt="inr">₹71,96,07,54,11,803</span></span></span>
+                            <span class="mt-item"><b>ETH DOMINANCE</b><span class="mt-val"><span data-mkt-path="crypto.eth.dominance_pct" data-mkt-fmt="num2">10.68</span>%</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== MARKETS AT SCALE ==================== -->
+                <div class="obs-block" data-obs-scale>
+                    <header class="obs-head">
+                        <span class="obs-no mono">OBS-01</span>
+                        <h3 class="obs-title">MARKETS AT SCALE — PROPORTIONAL READING</h3>
+                        <p class="obs-note">Bar lengths are computed from the actual values below. The left view is linear — the honest picture of how small even a trillion-dollar market is beside the whole US market. The right view uses a logarithmic axis so every structure stays legible.</p>
+                    </header>
+                    <div class="obs-scale-grid">
+                        <div class="obs-scale">
+                            <h4 class="obs-scale-title mono">LINEAR — SHARE OF US EQUITY TOTAL</h4>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">US EQUITY MARKET</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--us" data-obs-bar="us" style="width:100%"></div></div>
+                                <span class="obs-bar-val mono">$78,737,915,500,000<br><i data-mkt-path="us_equities.total_market_cap_inr" data-mkt-fmt="inr">₹7,46,70,51,39,92,19,622</i><br><u>100% OF ITSELF</u></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">GLOBAL DIGITAL ASSETS</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--crypto" data-obs-bar="crypto" style="width:3.4%"></div></div>
+                                <span class="obs-bar-val mono">$2,646,361,018,079<br><i data-mkt-path="crypto.total_market_cap_inr" data-mkt-fmt="inr">₹25,09,65,67,03,17,810</i><br><u data-obs-pct="crypto">3.36% OF US TOTAL</u></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">SGX TOP-50 UNIVERSE</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--sgx" data-obs-bar="sgx" style="width:1%"></div></div>
+                                <span class="obs-bar-val mono">S$714,730,000,000<br><i data-mkt-path="sgx_equities.universe_label" data-mkt-fmt="text">SGX TOP-50 EQUITIES · THIS TERMINAL</i><br><u data-obs-pct="sgx">0.70% OF US TOTAL</u></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">TESLA, INC.</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--tesla" data-obs-bar="tesla" style="width:2%"></div></div>
+                                <span class="obs-bar-val mono">$1,575,000,000,000<br><i data-mkt-path="tesla.market_cap_inr" data-mkt-fmt="inr">₹14,93,63,94,84,75,000</i><br><u data-obs-pct="tesla">2.00% OF US TOTAL</u></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">CRYPTO 24H VOLUME</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--vol" data-obs-bar="vol" style="width:0.1%"></div></div>
+                                <span class="obs-bar-val mono">$75,880,551,427<br><i data-mkt-path="crypto.volume_24h_inr" data-mkt-fmt="inr">₹71,96,07,54,11,803</i><br><u data-obs-pct="vol">0.10% OF US TOTAL</u></span>
+                            </div>
+                        </div>
+                        <div class="obs-scale">
+                            <h4 class="obs-scale-title mono">LOGARITHMIC — LOG<sub>10</sub> USD, $1B → $100T</h4>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">US EQUITY MARKET</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--us" data-obs-logbar="us" style="width:97.9%"></div></div>
+                                <span class="obs-bar-val mono">10<sup>13.90</sup></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">GLOBAL DIGITAL ASSETS</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--crypto" data-obs-logbar="crypto" style="width:68.5%"></div></div>
+                                <span class="obs-bar-val mono">10<sup>12.42</sup></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">SGX TOP-50 UNIVERSE</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--sgx" data-obs-bar="sgx" style="width:1%"></div></div>
+                                <span class="obs-bar-val mono">S$714,730,000,000<br><i data-mkt-path="sgx_equities.universe_label" data-mkt-fmt="text">SGX TOP-50 EQUITIES · THIS TERMINAL</i><br><u data-obs-pct="sgx">0.70% OF US TOTAL</u></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">TESLA, INC.</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--tesla" data-obs-logbar="tesla" style="width:63.9%"></div></div>
+                                <span class="obs-bar-val mono">10<sup>12.20</sup></span>
+                            </div>
+                            <div class="obs-bar-row">
+                                <span class="obs-bar-label mono">CRYPTO 24H VOLUME</span>
+                                <div class="obs-bar-track"><div class="obs-bar obs-bar--vol" data-obs-logbar="vol" style="width:37.6%"></div></div>
+                                <span class="obs-bar-val mono">10<sup>10.88</sup></span>
+                            </div>
+                            <div class="obs-axis mono" aria-hidden="true"><span>$1B</span><span>$10B</span><span>$100B</span><span>$1T</span><span>$10T</span><span>$100T</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== US EQUITY ==================== -->
+                <div class="obs-block" data-obs-us data-mkt-scope="us_equities">
+                    <header class="obs-head">
+                        <span class="obs-no mono">OBS-02</span>
+                        <h3 class="obs-title">UNITED STATES EQUITY MARKETS</h3>
+                    </header>
+                    <article class="mc-hero" data-mc-group data-mkt-anim-group>
+                        <div class="mc-hero-figures">
+                            <div class="mc-figure mc-figure--usd">
+                                <span class="mc-cur mono">USD</span>
+                                <span class="mc-value mono" data-mkt-path="us_equities.total_market_cap_usd" data-mkt-fmt="usd" data-mkt-anim="count">$78,737,915,500,000</span>
+                            </div>
+                            <div class="mc-figure mc-figure--inr">
+                                <span class="mc-cur mono">INR</span>
+                                <span class="mc-value mono" data-mkt-path="us_equities.total_market_cap_inr" data-mkt-fmt="inr" data-mkt-anim="count">₹7,46,70,51,39,92,19,622</span>
+                            </div>
+                        </div>
+                        <footer class="mc-gloss mono">
+                            <span>≈ $78.74 TRILLION · ≈ ₹7,467.05 LAKH CRORE</span>
+                            <span data-mkt-src="us_equities">SIBLIS RESEARCH · 30 SEP 2026 · QUARTERLY</span>
+                            <span>EVERY U.S.-DOMICILED LISTED COMPANY · NYSE + NASDAQ + OTCQX</span>
+                        </footer>
+                    </article>
+                    <div class="obs-indices">
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">S&amp;P 500</p>
+                            <p class="oic-value mono" data-mkt-path="indices.0.level" data-mkt-fmt="num2">7,568.92</p>
+                            <p class="oic-sub mono"><em class="pos" data-mkt-path="indices.0.change_pct" data-mkt-fmt="pct">+0.36%</em> · INDEX POINTS · <span data-mkt-path="indices.0.as_of_label">CLOSE 03 NOV 2026</span></p>
+                        </div>
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">NASDAQ COMPOSITE</p>
+                            <p class="oic-value mono" data-mkt-path="indices.1.level" data-mkt-fmt="num2">25,372.01</p>
+                            <p class="oic-sub mono"><em class="pos" data-mkt-path="indices.1.change_pct" data-mkt-fmt="pct">+0.83%</em> · INDEX POINTS · <span data-mkt-path="indices.1.as_of_label">CLOSE 03 NOV 2026</span></p>
+                        </div>
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">DOW JONES IND. AVG</p>
+                            <p class="oic-value mono" data-mkt-path="indices.2.level" data-mkt-fmt="num2">51,786.72</p>
+                            <p class="oic-sub mono"><em class="neg" data-mkt-path="indices.2.change_pct" data-mkt-fmt="pct">−0.38%</em> · <span data-mkt-path="indices.2.change_pts" data-mkt-fmt="pts">−197.26</span> PTS · PREV <b>51,983.98</b></p>
+                        </div>
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">VIX — VOLATILITY</p>
+                            <p class="oic-value mono" data-mkt-path="indices.3.level" data-mkt-fmt="num2">20.83</p>
+                            <p class="oic-sub mono"><em class="neg" data-mkt-path="indices.3.change_pct" data-mkt-fmt="pct">−1.51%</em> · PREV <b>21.15</b> · READS AS MODERATELY ELEVATED (VIX 20–25 BAND)</p>
+                        </div>
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">US 10-YEAR TREASURY</p>
+                            <p class="oic-value mono" data-mkt-path="indices.4.level" data-mkt-fmt="yield">4.939%</p>
+                            <p class="oic-sub mono">YIELD PER ANNUM · <span data-mkt-path="indices.4.as_of_label">04 NOV 2026</span> · CNBC</p>
+                        </div>
+                        <div class="obs-index-card obs-index-card--note">
+                            <p class="oic-label mono">MARKET BREADTH</p>
+                            <p class="oic-value mono">—</p>
+                            <p class="oic-sub mono">ADVANCE/DECLINE FEED NOT PRESENT IN THE CURRENT SNAPSHOT — SHOWN ONLY WHEN A PROVIDER SUPPLIES IT</p>
+                        </div>
+                    </div>
+                    <p class="obs-footnote mono">INDEX LEVELS ARE POINTS, NOT MONEY — NEVER CONVERTED INTO RUPEES. YIELDS AND VOLATILITY ARE PERCENTAGES. SESSION FIGURES = LAST COMPLETED US TRADING SESSION.</p>
+                </div>
+
+                <!-- ==================== TESLA ==================== -->
+                <div class="obs-block" data-obs-tesla data-mkt-scope="tesla">
+                    <header class="obs-head">
+                        <span class="obs-no mono">OBS-03</span>
+                        <h3 class="obs-title">TESLA INC. / TSLA — COMPANY VALUATION PROFILE</h3>
+                        <p class="obs-note">AN INDEPENDENT REFERENCE PRESENTATION. NOT AFFILIATED WITH, SPONSORED BY, OR ENDORSED BY TESLA, INC. NO OFFICIAL LOGO IS USED.</p>
+                    </header>
+                    <div class="obs-tesla-grid">
+                        <div class="obs-tesla-main">
+                            <p class="monument-label mono">MARKET CAPITALIZATION</p>
+                            <div class="monument-figure monument-figure--usd">
+                                <span class="monument-cur mono">USD</span>
+                                <span class="monument-value mono"><span data-mkt-path="tesla.market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">1.575</span><span class="monument-unit">TRILLION</span></span>
+                            </div>
+                            <div class="monument-figure monument-figure--inr">
+                                <span class="monument-cur mono">INR</span>
+                                <span class="monument-value mono"><span data-mkt-path="tesla.market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">149.36</span><span class="monument-unit">LAKH CRORE</span></span>
+                            </div>
+                            <p class="monument-full mono">
+                                <span data-mkt-path="tesla.market_cap_usd" data-mkt-fmt="usd">$1,575,000,000,000</span>
+                                <span class="msep">/</span>
+                                <span data-mkt-path="tesla.market_cap_inr" data-mkt-fmt="inr">₹14,93,63,94,84,75,000</span>
+                            </p>
+                            <figure class="chart-holo chart-holo--obs" data-chart="tsla">
+                                <header class="chart-head mono">
+                                    <span class="chart-flag">ACCELERATED HISTORICAL MARKET REPLAY</span>
+                                    <span class="chart-inst">TSLA · <span data-mkt-path="charts.tsla.interval_label">DAILY</span> CANDLES + VOLUME</span>
+                                    <span class="chart-src dim">YAHOO FINANCE · DATA THROUGH <span data-mkt-path="charts.tsla.data_through_label">29 OCT 2026</span> · NOT A LIVE FEED</span>
+                                </header>
+                                <div class="chart-body"><canvas aria-label="Accelerated replay of Tesla's recorded daily candlestick history with volume" role="img"></canvas></div>
+                            </figure>
+                        </div>
+                        <dl class="obs-tesla-specs">
+                            <div><dt class="mono">SHARE PRICE</dt><dd class="mono"><span data-mkt-path="tesla.share_price_usd" data-mkt-fmt="usd2">$398.50</span> · <span data-mkt-path="tesla.share_price_inr" data-mkt-fmt="inr2">₹37,791.45</span></dd></div>
+                            <div><dt class="mono">DAILY MOVEMENT</dt><dd class="mono"><span class="neg" data-mkt-path="tesla.daily_change_pct" data-mkt-fmt="pct">−1.32%</span> (<span data-mkt-path="tesla.daily_change_usd" data-mkt-fmt="usd2">−$5.32</span>)</dd></div>
+                            <div><dt class="mono">52-WEEK HIGH</dt><dd class="mono" data-mkt-path="tesla.week52_high" data-mkt-fmt="usd2">$498.83</dd></div>
+                            <div><dt class="mono">52-WEEK LOW</dt><dd class="mono" data-mkt-path="tesla.week52_low" data-mkt-fmt="usd2">$297.38</dd></div>
+                            <div><dt class="mono">TRADING VOLUME</dt><dd class="mono" data-mkt-path="tesla.volume" data-mkt-fmt="num">23,895,558</dd></div>
+                            <div><dt class="mono">P/E RATIO</dt><dd class="mono" data-mkt-path="tesla.pe_ratio" data-mkt-fmt="num2">443.63</dd></div>
+                            <div><dt class="mono">SHARES OUTSTANDING</dt><dd class="mono" data-mkt-path="tesla.shares_outstanding" data-mkt-fmt="num">3,950,000,000</dd></div>
+                            <div><dt class="mono">YEAR-TO-DATE</dt><dd class="mono dim">NOT IN CURRENT SNAPSHOT</dd></div>
+                            <div><dt class="mono">ENTERPRISE VALUE</dt><dd class="mono dim">NOT IN CURRENT SNAPSHOT</dd></div>
+                            <div><dt class="mono">SOURCE / AS OF</dt><dd class="mono" data-mkt-src="tesla">CNBC · NASDAQ: TSLA · CLOSE 03 NOV 2026</dd></div>
+                        </dl>
+                    </div>
+                </div>
+
+                <!-- ==================== CRYPTO ==================== -->
+                <div class="obs-block" data-obs-crypto data-mkt-scope="crypto">
+                    <header class="obs-head">
+                        <span class="obs-no mono">OBS-04</span>
+                        <h3 class="obs-title">GLOBAL DIGITAL ASSET ECONOMY</h3>
+                        <p class="obs-note">CRYPTOCURRENCY MARKETS OPERATE CONTINUOUSLY — THIS OBSERVATION IS TIMESTAMPED INDEPENDENTLY OF THE US EQUITY SESSION.</p>
+                    </header>
+                    <div class="obs-crypto-grid">
+                        <div class="obs-crypto-main">
+                            <p class="monument-label mono">TOTAL CRYPTOCURRENCY MARKET CAPITALIZATION</p>
+                            <div class="monument-figure monument-figure--usd">
+                                <span class="monument-cur mono">USD</span>
+                                <span class="monument-value mono"><span data-mkt-path="crypto.total_market_cap_usd" data-mkt-fmt="tval" data-mkt-anim="count">2.646</span><span class="monument-unit">TRILLION</span></span>
+                            </div>
+                            <div class="monument-figure monument-figure--inr">
+                                <span class="monument-cur mono">INR</span>
+                                <span class="monument-value mono"><span data-mkt-path="crypto.total_market_cap_inr" data-mkt-fmt="lcval" data-mkt-anim="count">250.97</span><span class="monument-unit">LAKH CRORE</span></span>
+                            </div>
+                            <p class="monument-full mono">
+                                <span data-mkt-path="crypto.total_market_cap_usd" data-mkt-fmt="usd">$2,646,361,018,079</span>
+                                <span class="msep">/</span>
+                                <span data-mkt-path="crypto.total_market_cap_inr" data-mkt-fmt="inr">₹25,09,65,67,03,17,810</span>
+                                <em class="pos" data-mkt-path="crypto.market_cap_change_24h_pct" data-mkt-fmt="pct">+0.34%</em>
+                            </p>
+                            <div class="obs-mcap-compare">
+                                <div class="obs-bar-row">
+                                    <span class="obs-bar-label mono">BITCOIN</span>
+                                    <div class="obs-bar-track"><div class="obs-bar obs-bar--crypto" data-obs-btcbtc style="width:59.4%"></div></div>
+                                    <span class="obs-bar-val mono">$1,573,757,960,608 · <i data-mkt-path="crypto.btc.market_cap_inr" data-mkt-fmt="inr">₹14,92,46,16,05,97,050</i></span>
+                                </div>
+                                <div class="obs-bar-row">
+                                    <span class="obs-bar-label mono">ETHEREUM</span>
+                                    <div class="obs-bar-track"><div class="obs-bar obs-bar--eth" data-obs-btceth style="width:10.7%"></div></div>
+                                    <span class="obs-bar-val mono">$283,019,459,615 · <i data-mkt-path="crypto.eth.market_cap_inr" data-mkt-fmt="inr">₹2,68,39,93,90,37,074</i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="obs-crypto-side">
+                            <div class="obs-ring-wrap">
+                                <div class="obs-ring-stage">
+                                <svg class="obs-ring" viewBox="0 0 200 200" role="img" aria-label="Cryptocurrency market dominance ring — Bitcoin 59.34%, Ethereum 10.68%, other assets 29.98%">
+                                    <circle class="ring-track" cx="100" cy="100" r="80" />
+                                    <circle class="ring-seg ring-seg--btc" data-obs-ring="btc" cx="100" cy="100" r="80"
+                                            stroke-dasharray="298.3 502.7" stroke-dashoffset="0" />
+                                    <circle class="ring-seg ring-seg--eth" data-obs-ring="eth" cx="100" cy="100" r="80"
+                                            stroke-dasharray="53.7 502.7" stroke-dashoffset="-298.3" />
+                                    <circle class="ring-seg ring-seg--other" data-obs-ring="other" cx="100" cy="100" r="80"
+                                            stroke-dasharray="150.7 502.7" stroke-dashoffset="-352.0" />
+                                </svg>
+                                <div class="obs-ring-center mono">
+                                    <span class="orc-big"><span data-mkt-path="crypto.btc.dominance_pct" data-mkt-fmt="num2">59.34</span>%</span>
+                                    <span class="orc-small mono">BTC DOMINANCE</span>
+                                </div>
+                                </div>
+                                <ul class="obs-ring-legend mono">
+                                    <li><i class="lg lg--btc"></i>BITCOIN <b data-mkt-path="crypto.btc.dominance_pct" data-mkt-fmt="num2">59.34</b>%</li>
+                                    <li><i class="lg lg--eth"></i>ETHEREUM <b data-mkt-path="crypto.eth.dominance_pct" data-mkt-fmt="num2">10.68</b>%</li>
+                                    <li><i class="lg lg--other"></i>OTHER ASSETS <b data-obs-otherdom>29.98</b>%</li>
+                                </ul>
+                            </div>
+                            <dl class="obs-crypto-specs">
+                                <div><dt class="mono">24H VOLUME</dt><dd class="mono"><span data-mkt-path="crypto.volume_24h_usd" data-mkt-fmt="usd">$75,880,551,427</span> · <span data-mkt-path="crypto.volume_24h_inr" data-mkt-fmt="inr">₹71,96,07,54,11,803</span></dd></div>
+                                <div><dt class="mono">BITCOIN PRICE</dt><dd class="mono"><span data-mkt-path="crypto.btc.price_usd" data-mkt-fmt="usd">$78,256</span> · <span data-mkt-path="crypto.btc.price_inr" data-mkt-fmt="inr">₹74,21,349</span> <em class="pos" data-mkt-path="crypto.btc.change_24h_pct" data-mkt-fmt="pct">+2.23%</em></dd></div>
+                                <div><dt class="mono">ETHEREUM PRICE</dt><dd class="mono"><span data-mkt-path="crypto.eth.price_usd" data-mkt-fmt="usd2">$2,315.77</span> · <span data-mkt-path="crypto.eth.price_inr" data-mkt-fmt="inr2">₹2,19,614.32</span> <em class="pos" data-mkt-path="crypto.eth.change_24h_pct" data-mkt-fmt="pct">+2.83%</em></dd></div>
+                                <div><dt class="mono">MAJOR STABLECOINS · USDT + USDC</dt><dd class="mono"><span data-mkt-path="crypto.stablecoins.market_cap_usd" data-mkt-fmt="usd">$248,736,824,312</span> · <span data-mkt-path="crypto.stablecoins.market_cap_inr" data-mkt-fmt="inr">₹2,35,88,77,09,27,208</span></dd></div>
+                                <div><dt class="mono">TRACKED ASSETS</dt><dd class="mono" data-mkt-path="crypto.active_assets" data-mkt-fmt="num">22,757</dd></div>
+                                <div><dt class="mono">SOURCE / AS OF</dt><dd class="mono" data-mkt-src="crypto">COINGECKO · 04 NOV 2026 · 08:52 UTC</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== CURRENCY & MACRO ==================== -->
+                <div class="obs-block" data-obs-macro data-mkt-scope="fx">
+                    <header class="obs-head">
+                        <span class="obs-no mono">OBS-05</span>
+                        <h3 class="obs-title">GLOBAL CURRENCY AND MACRO INDICATORS</h3>
+                    </header>
+                    <div class="obs-indices obs-indices--macro">
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">USD / INR</p>
+                            <p class="oic-value mono" data-mkt-path="fx.usd_inr" data-mkt-fmt="fx">₹94.83</p>
+                            <p class="oic-sub mono">PER $1 · <span data-mkt-path="fx.as_of_label">04 NOV 2026 · 00:02 UTC</span> · EXCHANGERATE-API</p>
+                        </div>
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">US 10-YEAR TREASURY</p>
+                            <p class="oic-value mono" data-mkt-path="indices.4.level" data-mkt-fmt="yield">4.939%</p>
+                            <p class="oic-sub mono">PER ANNUM · <span data-mkt-path="indices.4.as_of_label">04 NOV 2026</span></p>
+                        </div>
+                        <div class="obs-index-card">
+                            <p class="oic-label mono">VIX VOLATILITY</p>
+                            <p class="oic-value mono" data-mkt-path="indices.3.level" data-mkt-fmt="num2">20.83</p>
+                            <p class="oic-sub mono">EXPECTED 30-DAY S&amp;P 500 VOLATILITY · <span data-mkt-path="indices.3.as_of_label">04 NOV 2026</span></p>
+                        </div>
+                        <div class="obs-index-card obs-index-card--note">
+                            <p class="oic-label mono">GOLD · DXY · 2-YEAR YIELD</p>
+                            <p class="oic-value mono">—</p>
+                            <p class="oic-sub mono">ADDITIONAL MACRO FEEDS JOIN THE SNAPSHOT AS PROVIDERS ARE CONFIGURED — NO VALUES ARE EVER ESTIMATED</p>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="mc-notes">
+                    <div class="mc-note">
+                        <h4 class="mono">CONVERSION</h4>
+                        <p><strong>1 USD = <span data-mkt-path="fx.usd_inr" data-mkt-fmt="fx">₹94.83</span></strong> — mid-market reference rate, <span data-mkt-path="fx.as_of_label">04 NOV 2026 · 00:02 UTC</span> (ExchangeRate-API). Every rupee figure in this observatory is derived from its dollar figure at this single snapshot rate.</p>
+                    </div>
+                    <div class="mc-note">
+                        <h4 class="mono">INDIAN DENOMINATIONS</h4>
+                        <p><strong>1 lakh</strong> = 1,00,000 &nbsp;·&nbsp; <strong>1 crore</strong> = 1,00,00,000 &nbsp;·&nbsp; <strong>1 lakh crore</strong> = 10,00,00,00,00,000 — one trillion. Rupees are grouped two-two-three; dollars three-three-three.</p>
+                    </div>
+                    <div class="mc-note">
+                        <h4 class="mono">A DAILY, VERIFIED SNAPSHOT</h4>
+                        <p>These readings are fetched from public market-data providers, validated and cached once per day — never fabricated, never randomly animated. Where a provider fails, the last verified value keeps its true date and is marked as carried forward.</p>
+                    </div>
+                </aside>
+
+                <p class="mc-sources mono">SOURCES — SIBLIS RESEARCH (US QUARTERLY TOTAL) · YAHOO FINANCE · COINGECKO · EXCHANGERATE-API · SNAPSHOT <span data-mkt-path="snapshot_date">2026-11-04</span> · REFRESHED PERIODICALLY · EDUCATIONAL REFERENCE ONLY, NOT INVESTMENT ADVICE</p>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             THE COLLECTION — the object the journey kept returning to
+             ================================================================ -->
+        <section class="section collection-strip" id="collection">
+            <div class="container">
+                <div class="split split--wide-first">
+                    <div class="split-media artifact-media frame">
+                        <img src="/assets/images/token-technical.svg" alt="Technical front elevation of the Tesla Token Club collectible token with construction annotations" loading="lazy">
+                        <div class="media-cap">
+                            <span>FIG. A-01 — FRONT ELEVATION</span>
+                            <span>SCALE 1:1 · TBC</span>
+                        </div>
+                    </div>
+                    <div class="split-body">
+                        <p class="eyebrow">The Collection // The Artifact</p>
+                        <h2 class="display-section">ONE OBJECT.<br>THREE WORLDS.</h2>
+                        <p class="lede">The journey ends where it began — with the physical token. A machined collectible whose geometry, relief and finish carry the club's engineering language, and whose ownership opens the research library, the market terminal and the private community.</p>
+                        <dl class="spec-list">
+                            <dt>Format</dt><dd>Struck metal token art, display grade</dd>
+                            <dt>Construction</dt><dd>Reeded titanium ring · signal-red lacquer · graphite core · raised chrome T relief</dd>
+                            <dt>Finish</dt><dd>Polished titanium with a machined reeded edge and red lacquer inlay</dd>
+                            <dt>Edition</dt><dd>Edition structure and mintage figures will be published by the club once verified — no figures are claimed in advance.</dd>
+                            <dt>Artwork status</dt><dd>Final engraving artwork pending — imagery shown is an identified placeholder reconstruction.</dd>
+                        </dl>
+                        <div style="display:flex;gap:14px;flex-wrap:wrap">
+                            <a class="btn btn--primary" href="/membership.html">Explore Membership</a>
+                            <a class="btn btn--outline" href="/register.html">Register Your Token</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Static chapters: the film as an accessible no-motion presentation -->
+        <div class="chapters-static container" aria-label="The journey, chapter by chapter">
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/token-face.svg" alt="Token front face"></div>
+                <div>
+                    <p class="eyebrow">01 // The Financial Metropolis</p>
+                    <h3>AN ENGINEERING CIVILIZATION BUILT AROUND MARKETS.</h3>
+                    <p>Exchange architecture, luminous data pathways and holographic market systems — a metropolis where the financial infrastructure is the city itself. All ambient market visualizations are decorative.</p>
+                </div>
+            </article>
+            <article class="chapter-static chapter-static--data" data-mkt-scope="us_equities">
+                <div class="cs-visual cs-visual--data mono">FIG. 02</div>
+                <div>
+                    <p class="eyebrow">02 // The Global Equity System</p>
+                    <h3>THE FULL WEIGHT OF U.S. EQUITY.</h3>
+                    <p class="cs-mono mono">TOTAL US EQUITY MARKET CAPITALIZATION</p>
+                    <p class="cs-figure mono"><span data-mkt-path="us_equities.total_market_cap_usd" data-mkt-fmt="usd">$78,737,915,500,000</span> / <span data-mkt-path="us_equities.total_market_cap_inr" data-mkt-fmt="inr">₹7,46,70,51,39,92,19,622</span></p>
+                    <p>≈ $78.74 trillion — every U.S.-domiciled company listed on the NYSE, Nasdaq and OTCQX, combined (Siblis Research, quarterly series). S&amp;P 500 7,568.92 · Nasdaq 25,372.01 · Dow 51,786.72 · VIX 20.83 · US 10Y 4.939%.</p>
+                </div>
+            </article>
+            <article class="chapter-static chapter-static--data" data-mkt-scope="tesla">
+                <div class="cs-visual cs-visual--data mono">FIG. 03</div>
+                <div>
+                    <p class="eyebrow">03 // The Tesla Valuation</p>
+                    <h3>ONE COMPANY, READ AT THE SCALE OF A NATION'S MARKET.</h3>
+                    <p class="cs-mono mono">TESLA, INC. — MARKET CAPITALIZATION · NASDAQ: TSLA</p>
+                    <p class="cs-figure mono"><span data-mkt-path="tesla.market_cap_usd" data-mkt-fmt="usd">$1,575,000,000,000</span> / <span data-mkt-path="tesla.market_cap_inr" data-mkt-fmt="inr">₹14,93,63,94,84,75,000</span></p>
+                    <p>≈ $1.575 trillion · ≈ ₹149.36 lakh crore. Share $398.50 (₹37,791.45), 52-week range $297.38–$498.83, P/E 443.63, volume 23,895,558 — close of 03 Nov 2026.</p>
+                </div>
+            </article>
+            <article class="chapter-static chapter-static--data" data-mkt-scope="crypto">
+                <div class="cs-visual cs-visual--data mono">FIG. 04</div>
+                <div>
+                    <p class="eyebrow">04 // The Digital Asset Economy</p>
+                    <h3>A MARKET THAT NEVER SLEEPS — MEASURED ANYWAY.</h3>
+                    <p class="cs-mono mono">GLOBAL CRYPTOCURRENCY MARKET CAPITALIZATION</p>
+                    <p class="cs-figure mono"><span data-mkt-path="crypto.total_market_cap_usd" data-mkt-fmt="usd">$2,646,361,018,079</span> / <span data-mkt-path="crypto.total_market_cap_inr" data-mkt-fmt="inr">₹25,09,65,67,03,17,810</span></p>
+                    <p>≈ $2.646 trillion · ≈ ₹250.97 lakh crore, with $75.88 billion (₹7.20 lakh crore) traded in 24 hours. Bitcoin $78,256 (₹74,21,349) at 59.34% dominance; Ethereum $2,315.77 (₹2,19,614.32) at 10.68%; 22,757 tracked assets — CoinGecko, 04 Nov 2026.</p>
+                </div>
+            </article>
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/token-face.svg" alt="Token under exhibition light"></div>
+                <div>
+                    <p class="eyebrow">05 // The Exhibition</p>
+                    <h3>AT THE CENTRE — A PHYSICAL ARTIFACT.</h3>
+                    <p>The avenue opens into a vaulted exhibition chamber. Under a column of light, on a monumental circular platform, the collectible waits.</p>
+                </div>
+            </article>
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/token-technical.svg" alt="Token construction diagram"></div>
+                <div>
+                    <p class="eyebrow">06 // The Orbit</p>
+                    <h3>PRECISION, READ AT EVERY ANGLE.</h3>
+                    <p>Machined titanium. Chrome T relief. Reeded edge. An engraved serial that pairs the physical object to a digital identity. Token model shown is an identified placeholder pending final engraving.</p>
+                </div>
+            </article>
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/token-face.svg" alt="Token as digital signal"></div>
+                <div>
+                    <p class="eyebrow">07 // Physical → Digital</p>
+                    <h3>METAL BECOMES NETWORK.</h3>
+                    <p>Surface detail illuminates. The silhouette is traced in light. Geometry resolves into points and pathways — and the journey follows, through the digital structure the token is paired to.</p>
+                </div>
+            </article>
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/token-technical.svg" alt="Technology frontier"></div>
+                <div>
+                    <p class="eyebrow">08 // Technology</p>
+                    <h3>BLOCKCHAIN, CRYPTOGRAPHY, DECENTRALIZED SYSTEMS.</h3>
+                    <p>An architecture of consensus — how distributed ledgers reach finality, what cryptography guarantees, and where decentralized infrastructure genuinely improves on what came before.</p>
+                </div>
+            </article>
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/candlestick-anatomy.svg" alt="Markets frontier"></div>
+                <div>
+                    <p class="eyebrow">09 // Markets</p>
+                    <h3>STRUCTURE, NOT NOISE.</h3>
+                    <p>A science-fiction exchange — price action, market depth and analytical structure across digital assets and global equities, read as architecture. In the cinematic presentation this scene carries an accelerated replay of Tesla's recorded daily candlestick history.</p>
+                </div>
+            </article>
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/token-face.svg" alt="Research archive"></div>
+                <div>
+                    <p class="eyebrow">10 // Research</p>
+                    <h3>A LIBRARY OF THE FRONTIER.</h3>
+                    <p>Technical documentation, original research and structured learning — a knowledge archive built for the members of the club.</p>
+                </div>
+            </article>
+            <article class="chapter-static">
+                <div class="cs-visual"><img src="/assets/images/token-face.svg" alt="Final collection reveal"></div>
+                <div>
+                    <p class="eyebrow">11 // The Collection</p>
+                    <h3>PHYSICAL ART. DIGITAL FRONTIER. ONE CONNECTED CLUB.</h3>
+                    <p>Discover a collectible connected to an exclusive community exploring the technologies and financial systems shaping tomorrow.</p>
+                    <div class="scene-cta" style="pointer-events:auto">
+                        <a class="btn btn--primary" href="/membership.html">Explore Membership</a>
+                        <a class="btn btn--outline" href="#collection">Discover the Collection</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand" aria-label="Tesla Token Club — home">
+                        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                            <g fill="none" stroke="#D7DEE8" stroke-width="3" stroke-linecap="round">
+                                <path d="M 46.3 54.9 A 27 27 0 0 1 7.0 21.9"/>
+                                <path d="M 17.7 9.1 A 27 27 0 0 1 57.0 42.1"/>
+                            </g>
+                            <g fill="#36D9FF">
+                                <circle cx="51.1" cy="51.1" r="3"/><circle cx="12.9" cy="12.9" r="3"/>
+                            </g>
+                            <g fill="#F5F7FA">
+                                <rect x="29.4" y="24" width="5.2" height="22"/>
+                                <polygon points="16,28.6 48,22.6 48,28.4 16,34.4"/>
+                            </g>
+                        </svg>
+                        <span class="brand-text">
+                            <span class="brand-name">TESLA <b>TOKEN CLUB</b></span>
+                            <span class="brand-sub">PHYSICAL ARTIFACT · DIGITAL FRONTIER</span>
+                        </span>
+                    </a>
+                    <p class="fb-copy">Premium physical token art, a private research library and a market education terminal — one membership.</p>
+                    <div class="fb-status">
+                        <span>SYSTEM <b>OPERATIONAL</b></span>
+                        <span>EDITION STATUS <b>PRE-LAUNCH</b></span>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="/index.html">The Artifact</a></li>
+                        <li><a href="/markets.html">Market Terminal</a></li>
+                        <li><a href="/membership.html">Membership</a></li>
+                        <li><a href="/library.html">Research Library</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Club</h4>
+                    <ul>
+                        <li><a href="/register.html">Register</a></li>
+                        <li><a href="/login.html">Member Sign-in</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Notice</h4>
+                    <ul>
+                        <li><a href="/membership.html#faq">Frequently Asked Questions</a></li>
+                        <li><a href="/register.html#consents">Terms &amp; Privacy</a></li>
+                    </ul>
+                    <p class="small muted" style="margin-top:14px">Market data shown on this site is for information and education only, and may be delayed. Nothing here is investment advice.</p>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <span>© 2026 TESLA TOKEN CLUB — provisional identity, pending trademark clearance.</span>
+                <span>Tesla Token Club is an independent project. It is not affiliated with, sponsored by, or endorsed by Tesla, Inc. Market data is provided by third-party services and may be delayed; it is shown for education, not trading advice.</span>
+            </div>
+            <div class="footer-wordmark" aria-hidden="true">TESLA TOKEN CLUB</div>
+        </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>

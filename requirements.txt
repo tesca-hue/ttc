@@ -1,0 +1,8 @@
+# Tesla Token Club — backend dependencies (Python 3.11+)
+# Phase 2: the backend is a thin market-data service.
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.29,<1.0
+httpx>=0.27,<1.0
+# optional transport: Yahoo blocks the plain Python TLS fingerprint on some
+# networks; curl_cffi retries blocked Yahoo calls with a Chrome TLS profile
+curl_cffi>=0.7,<1.0

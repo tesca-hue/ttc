@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Terminal — Tesla Token Club</title>
+    <meta name="description" content="Markets — one unified terminal: the top 50 cryptocurrencies, the top 50 US-listed equities, the top 50 SGX-listed equities and a hosted TradingView advanced candlestick chart across crypto, US equities and Singapore names.">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="markets">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header is-solid" data-header>
+        <div class="header-inner">
+            <a href="/index.html" class="brand" aria-label="Tesla Token Club — home">
+                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <g fill="none" stroke="#D7DEE8" stroke-width="3" stroke-linecap="round">
+                        <path d="M 46.3 54.9 A 27 27 0 0 1 7.0 21.9"/>
+                        <path d="M 17.7 9.1 A 27 27 0 0 1 57.0 42.1"/>
+                    </g>
+                    <g fill="#36D9FF">
+                        <circle cx="51.1" cy="51.1" r="3"/><circle cx="12.9" cy="12.9" r="3"/>
+                    </g>
+                    <g fill="#F5F7FA">
+                        <rect x="29.4" y="24" width="5.2" height="22"/>
+                        <polygon points="16,28.6 48,22.6 48,28.4 16,34.4"/>
+                    </g>
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name">TESLA <b>TOKEN CLUB</b></span>
+                    <span class="brand-sub">PHYSICAL ARTIFACT · DIGITAL FRONTIER</span>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="/index.html" data-nav="home">Artifact</a>
+                <a href="/markets.html" data-nav="markets">Markets</a>
+                <a href="/membership.html" data-nav="membership">Membership</a>
+                <a href="/library.html" data-nav="library">Research</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/login.html" class="btn btn--ghost btn--small" data-auth-login>Sign in</a>
+                <a href="/register.html" class="btn btn--primary btn--small" data-auth-register>Register</a>
+            </div>
+            <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu>
+        <nav aria-label="Mobile">
+            <a href="/index.html"><span class="idx">01</span>Artifact</a>
+            <a href="/markets.html"><span class="idx">02</span>Markets</a>
+            <a href="/membership.html"><span class="idx">03</span>Membership</a>
+            <a href="/library.html"><span class="idx">04</span>Research</a>
+        </nav>
+        <div class="mobile-auth">
+            <a href="/login.html" class="btn btn--outline" data-auth-login>Sign in</a>
+            <a href="/register.html" class="btn btn--primary" data-auth-register>Register</a>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- First-party ticker tape — fed exclusively by the club's central data service -->
+        <div class="ticker-bar" data-ticker-bar aria-label="Global market ticker">
+            <div class="ticker-label mono" aria-hidden="true">LIVE<span>·</span>WIRE</div>
+            <div class="ticker-viewport">
+                <div class="ticker-track mono" data-ticker-track>
+                    <span class="tk-item"><b>BTC</b><span class="tk-price">—</span><em>CONNECTING</em></span>
+                    <span class="tk-item"><b>ETH</b><span class="tk-price">—</span><em>CONNECTING</em></span>
+                    <span class="tk-item"><b>S&amp;P 500</b><span class="tk-price">—</span><em>CONNECTING</em></span>
+                    <span class="tk-item"><b>STRAITS TIMES</b><span class="tk-price">—</span><em>CONNECTING</em></span>
+                </div>
+            </div>
+        </div>
+
+        <section class="page-hero" style="padding-top: calc(74px + 46px + clamp(40px, 6vw, 72px))">
+            <div class="container">
+                <p class="eyebrow">Terminal // TTC-MKT-01</p>
+                <h1 class="display-hero">MARKETS<span class="accent-cyan">.</span></h1>
+                <p class="lede">One terminal, three universes — digital assets, US-listed equities and the Singapore Exchange — ranked by market capitalisation, drawn from one central, rate-limit-aware data service, and closed by a full-width candlestick chart that spans all three markets.</p>
+                <div class="hero-meta">
+                    <span>CRYPTOCURRENCY <b>TOP 50</b></span>
+                    <span>US EQUITY <b>TOP 50</b></span>
+                    <span>SINGAPORE — SGX <b>TOP 50</b></span>
+                    <span>TECHNICAL CHART <b>CANDLESTICKS · ALL MARKETS</b></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--tight" style="padding-top:0">
+            <div class="container">
+
+                <!-- Market overview — dashboard-style cards for the three universes -->
+                <div class="mkt-overview" data-mkt-overview>
+                    <article class="mkt-card frame" data-mkt-card="crypto">
+                        <div class="mkt-card-head">
+                            <span class="mkt-card-glyph glyph-crypto" aria-hidden="true">◈</span>
+                            <div>
+                                <h2 class="mkt-card-title">Cryptocurrency Market<small>CRYPTO · 24/7 · COINGECKO</small></h2>
+                            </div>
+                            <span class="market-src" data-src="crypto"><span class="src-dot"></span><span data-src-text>CONNECTING</span></span>
+                        </div>
+                        <div class="mkt-card-stats">
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">TOP-50 UNIVERSE VALUE</span>
+                                <b class="mono" data-ov="crypto-total">—</b>
+                            </div>
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">24H SENTIMENT</span>
+                                <b class="mono" data-ov="crypto-sentiment">—</b>
+                            </div>
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">TOP MOVER</span>
+                                <b class="mono" data-ov="crypto-mover">—</b>
+                            </div>
+                        </div>
+                        <p class="mkt-card-note mono" data-ov-note="crypto">REAL-TIME FEED · ≈60s CADENCE</p>
+                    </article>
+
+                    <article class="mkt-card frame" data-mkt-card="us">
+                        <div class="mkt-card-head">
+                            <span class="mkt-card-glyph glyph-us" aria-hidden="true">★</span>
+                            <div>
+                                <h2 class="mkt-card-title">US Equity Market<small>NYSE + NASDAQ · YAHOO FINANCE</small></h2>
+                            </div>
+                            <span class="market-src" data-src="us"><span class="src-dot src-dot--delayed"></span><span data-src-text>CONNECTING</span></span>
+                        </div>
+                        <div class="mkt-card-stats">
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">TOP-50 UNIVERSE VALUE</span>
+                                <b class="mono" data-ov="us-total">—</b>
+                            </div>
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">SESSION BREADTH</span>
+                                <b class="mono" data-ov="us-sentiment">—</b>
+                            </div>
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">TOP MOVER</span>
+                                <b class="mono" data-ov="us-mover">—</b>
+                            </div>
+                        </div>
+                        <p class="mkt-card-note mono" data-ov-note="us">DELAYED ≤15 MIN · CONSOLIDATED</p>
+                    </article>
+
+                    <article class="mkt-card frame" data-mkt-card="sgx">
+                        <div class="mkt-card-head">
+                            <span class="mkt-card-glyph glyph-sgx" aria-hidden="true">◆</span>
+                            <div>
+                                <h2 class="mkt-card-title">Singapore Equity — SGX<small>SGX MAINBOARD · YAHOO FINANCE</small></h2>
+                            </div>
+                            <span class="market-src" data-src="sgx"><span class="src-dot src-dot--delayed"></span><span data-src-text>CONNECTING</span></span>
+                        </div>
+                        <div class="mkt-card-stats">
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">TOP-50 UNIVERSE VALUE</span>
+                                <b class="mono" data-ov="sgx-total">—</b>
+                            </div>
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">SESSION BREADTH</span>
+                                <b class="mono" data-ov="sgx-sentiment">—</b>
+                            </div>
+                            <div class="mkt-stat">
+                                <span class="mkt-stat-label">TOP MOVER</span>
+                                <b class="mono" data-ov="sgx-mover">—</b>
+                            </div>
+                        </div>
+                        <p class="mkt-card-note mono" data-ov-note="sgx">DELAYED ≤20 MIN · SGD QUOTES</p>
+                    </article>
+                </div>
+
+                <!-- The terminal — one panel, three market universes -->
+                <div class="panel market-panel frame" data-market-panel>
+                    <div class="panel-head panel-head--wrap">
+                        <div>
+                            <h2 class="panel-title" data-terminal-title>Market Universe<small data-universe-label>SELECT A MARKET TO BEGIN</small></h2>
+                        </div>
+                        <div class="market-toolbar">
+                            <span class="market-src" data-src="terminal"><span class="src-dot"></span><span data-src-text>CONNECTING</span></span>
+                            <button class="btn btn--outline btn--small" data-refresh type="button" data-refresh-market="crypto">Refresh</button>
+                        </div>
+                    </div>
+
+                    <div class="mkt-tabs" role="tablist" aria-label="Market universe">
+                        <button class="mkt-tab is-active" role="tab" aria-selected="true" data-mkt-tab="crypto" type="button" id="tab-crypto" aria-controls="terminal-table">
+                            <span class="mt-glyph" aria-hidden="true">◈</span>
+                            <span class="mt-name">Cryptocurrency</span>
+                            <span class="mt-sub mono">TOP 50 · REAL-TIME</span>
+                        </button>
+                        <button class="mkt-tab" role="tab" aria-selected="false" data-mkt-tab="us" type="button" id="tab-us" aria-controls="terminal-table">
+                            <span class="mt-glyph" aria-hidden="true">★</span>
+                            <span class="mt-name">US Equity</span>
+                            <span class="mt-sub mono">TOP 50 · DELAYED</span>
+                        </button>
+                        <button class="mkt-tab" role="tab" aria-selected="false" data-mkt-tab="sgx" type="button" id="tab-sgx" aria-controls="terminal-table">
+                            <span class="mt-glyph" aria-hidden="true">◆</span>
+                            <span class="mt-name">Singapore Equity — SGX</span>
+                            <span class="mt-sub mono">TOP 50 · DELAYED</span>
+                        </button>
+                    </div>
+
+                    <div class="mkt-toolbar">
+                        <div class="mkt-search">
+                            <label class="sr-only" for="mkt-search">Search instruments</label>
+                            <input class="field-input" id="mkt-search" type="search" placeholder="Search name or symbol…" data-mkt-search autocomplete="off">
+                        </div>
+                        <div class="field field--inline">
+                            <label class="sr-only" for="mkt-sector">Filter by sector</label>
+                            <select class="field-select" id="mkt-sector" data-mkt-sector>
+                                <option value="all">All sectors</option>
+                            </select>
+                        </div>
+                        <div class="field field--inline">
+                            <label class="sr-only" for="mkt-sort">Sort</label>
+                            <select class="field-select" id="mkt-sort" data-mkt-sort>
+                                <option value="rank">Rank order</option>
+                                <option value="change-desc">Change · high → low</option>
+                                <option value="change-asc">Change · low → high</option>
+                                <option value="volume-desc">Volume · high → low</option>
+                                <option value="cap-desc">Market cap · high → low</option>
+                                <option value="name-asc">Name · A–Z</option>
+                            </select>
+                        </div>
+                        <p class="mkt-count mono" data-mkt-count aria-live="polite"></p>
+                    </div>
+
+                    <div class="panel-body panel-body--flush panel-body--scroll">
+                        <div class="table-state is-visible" data-state="terminal-loading">
+                            <div class="state-pulse"></div>
+                            <span class="state-title">CONNECTING TO THE CENTRAL MARKET SERVICE</span>
+                        </div>
+                        <div class="table-state" data-state="terminal-error">
+                            <span class="state-title" style="color:var(--negative)">SERVICE UNREACHABLE</span>
+                            <p class="state-copy">The market service could not be reached. No approximate or placeholder prices are shown — retry in a moment.</p>
+                            <button class="btn btn--outline btn--small" data-retry type="button">Retry</button>
+                        </div>
+                        <div class="table-scroll" data-table="terminal" hidden>
+                            <table class="data-table data-table--interactive">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="rank">#</th>
+                                        <th scope="col" data-sort-col="name">Name</th>
+                                        <th scope="col" data-sort-col="symbol">Symbol</th>
+                                        <th scope="col" class="num" data-sort-col="price">Price</th>
+                                        <th scope="col" class="num" data-sort-col="change">Change %</th>
+                                        <th scope="col" class="num" data-sort-col="market_cap">Market Cap</th>
+                                        <th scope="col" class="num" data-sort-col="volume">Volume</th>
+                                        <th scope="col" class="num" data-col="supply">Circulating Supply</th>
+                                    </tr>
+                                </thead>
+                                <tbody data-tbody="terminal"></tbody>
+                            </table>
+                        </div>
+                        <div class="table-state" data-state="terminal-nomatch" hidden>
+                            <span class="state-title" style="color:var(--champagne)">NO MATCH IN THIS UNIVERSE</span>
+                            <p class="state-copy">No instrument matches the current search and sector filters.</p>
+                            <button class="btn btn--outline btn--small" data-clear-filters type="button">Clear filters</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instrument detail drawer — first-party chart, no external embeds, no click-out -->
+                <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+                <aside class="mkt-drawer frame" data-drawer role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+                    <div class="drawer-head">
+                        <div>
+                            <p class="eyebrow" data-drawer-market>INSTRUMENT</p>
+                            <h3 class="drawer-title" id="drawer-title" data-drawer-name>—</h3>
+                            <p class="drawer-sub mono" data-drawer-sub>—</p>
+                        </div>
+                        <button class="drawer-close" data-drawer-close type="button" aria-label="Close instrument panel">×</button>
+                    </div>
+                    <div class="drawer-price-row">
+                        <b class="mono" data-drawer-price>—</b>
+                        <span class="mono drawer-change" data-drawer-change>—</span>
+                        <span class="badge" data-drawer-state>—</span>
+                    </div>
+                    <div class="drawer-ranges" role="group" aria-label="Chart range">
+                        <button class="chip chip--sm" data-range-btn="1d" type="button">1D</button>
+                        <button class="chip chip--sm" data-range-btn="5d" type="button">5D</button>
+                        <button class="chip chip--sm" data-range-btn="1mo" type="button">1M</button>
+                        <button class="chip chip--sm" data-range-btn="3mo" type="button">3M</button>
+                    </div>
+                    <div class="drawer-chart">
+                        <canvas data-drawer-canvas aria-hidden="true"></canvas>
+                        <p class="drawer-chart-note mono" data-drawer-chart-note>SELECT A RANGE</p>
+                    </div>
+                    <dl class="drawer-stats" data-drawer-stats></dl>
+                    <p class="drawer-attribution mono" data-drawer-attribution>—</p>
+                </aside>
+
+                <!-- Section 3 — technical chart: ready-made TradingView Advanced Chart, embedded as an iframe -->
+                <div class="chart-section" id="technical-chart" data-chart-section>
+                    <div class="panel chart-panel frame">
+                        <div class="panel-head panel-head--wrap">
+                            <div>
+                                <h2 class="panel-title">Technical Chart<small>TRADINGVIEW ADVANCED CHART · CRYPTOCURRENCY · US EQUITY · SINGAPORE — SGX</small></h2>
+                            </div>
+                            <div class="market-toolbar">
+                                <span class="market-src"><span class="src-dot"></span><span>HOSTED WIDGET · TRADINGVIEW</span></span>
+                            </div>
+                        </div>
+
+                        <div class="tech-groups" role="tablist" aria-label="Chart market category">
+                            <button class="tech-group is-active" role="tab" aria-selected="true" data-tech-group="crypto" type="button" id="tg-crypto" aria-controls="tech-chart">
+                                <span class="tg-glyph" aria-hidden="true">◈</span>
+                                <span>CRYPTOCURRENCY</span>
+                            </button>
+                            <button class="tech-group" role="tab" aria-selected="false" data-tech-group="us" type="button" id="tg-us" aria-controls="tech-chart">
+                                <span class="tg-glyph" aria-hidden="true">★</span>
+                                <span>US EQUITY</span>
+                            </button>
+                            <button class="tech-group" role="tab" aria-selected="false" data-tech-group="sgx" type="button" id="tg-sgx" aria-controls="tech-chart">
+                                <span class="tg-glyph" aria-hidden="true">◆</span>
+                                <span>SINGAPORE — SGX</span>
+                            </button>
+                        </div>
+
+                        <div class="tech-controls">
+                            <label class="tech-select-wrap">
+                                <span class="tech-select-label mono" aria-hidden="true">INSTRUMENT</span>
+                                <select class="tech-select" data-tech-instrument aria-label="Chart instrument"></select>
+                            </label>
+                            <div class="tech-ranges" role="group" aria-label="Chart timeframe">
+                                <button class="chip chip--sm" data-tech-range="1m" type="button" aria-pressed="false">1m</button>
+                                <button class="chip chip--sm" data-tech-range="5m" type="button" aria-pressed="false">5m</button>
+                                <button class="chip chip--sm" data-tech-range="15m" type="button" aria-pressed="false">15m</button>
+                                <button class="chip chip--sm" data-tech-range="30m" type="button" aria-pressed="false">30m</button>
+                                <button class="chip chip--sm" data-tech-range="1h" type="button" aria-pressed="false">1h</button>
+                                <button class="chip chip--sm" data-tech-range="4h" type="button" aria-pressed="false">4h</button>
+                                <button class="chip chip--sm is-active" data-tech-range="1D" type="button" aria-pressed="true">1D</button>
+                                <button class="chip chip--sm" data-tech-range="1W" type="button" aria-pressed="false">1W</button>
+                                <button class="chip chip--sm" data-tech-range="1M" type="button" aria-pressed="false">1M</button>
+                            </div>
+                        </div>
+
+                        <div class="chart-frame">
+                            <div class="chart-skeleton" data-chart-skeleton aria-hidden="true">
+                                <div class="state-pulse"></div>
+                                <span class="state-title">TRADINGVIEW ADVANCED CHART · STANDBY</span>
+                            </div>
+                            <div class="chart-mount" data-tech-mount id="tech-chart"></div>
+                        </div>
+
+                        <p class="chart-note">
+                            TECHNICAL CHART — A READY-MADE, TRADINGVIEW-HOSTED ADVANCED CHART EMBEDDED IN THIS PAGE AS AN IFRAME; ITS CANDLES, VOLUME, TIMEFRAMES, DRAWING TOOLS AND INDICATORS ARE THE PROVIDER'S OWN, SO NO CLUB-SIDE CHART ENGINE OR OHLC FEED IS INVOLVED. EVERY INSTRUMENT OFFERED ABOVE WAS VERIFIED AGAINST THE WIDGET'S FREE FEEDS BEFORE LISTING: CRYPTOCURRENCY PAIRS ARE BINANCE QUOTES (INDICATIVE, CONTINUOUS); US EQUITIES AND BENCHMARK ETFs ARRIVE VIA CBOE ONE, 15-MINUTE DELAYED; AND SINGAPORE-LISTED COMPANIES ARE SERVED THROUGH THEIR US OTC ADR QUOTATIONS IN USD (15-MINUTE DELAYED) — DIRECT SGX-SGD FEEDS ARE PREMIUM-ENTITLED ON EVERY FREE HOSTED CHART THAT COULD BE VERIFIED (SOFTCAPITAL IS US-DATA-FOCUSED, INVESTING.COM OFFERS NO VERIFIABLE FREE IFRAME EMBED, YAHOO FINANCE REFUSES FRAMING), SO THE CLUB NAMES THE VENUE HONESTLY INSTEAD OF SHOWING AN UNAVAILABLE-SYMBOL ERROR. FOR THE SAME REASON THE US CATEGORY OFFERS THE LISTED ETF PROXIES QQQ · SPY · DIA RATHER THAN THE PREMIUM S&P 500 / NASDAQ-100 INDEX FEEDS. THE THREE MARKET TABLES, THE TICKER AND THE INSTRUMENT DRAWER REMAIN FIRST-PARTY WIDGETS FED BY THE CLUB'S CENTRAL MARKET SERVICE.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="market-attribution">
+                    DATA &amp; ATTRIBUTION — CRYPTOCURRENCY LIST: COINGECKO PUBLIC API (INDICATIVE PRICES, ~60s UPDATE CADENCE, LOGOS AND CIRCULATING SUPPLY WHERE PUBLISHED). US EQUITY LIST &amp; SGX EQUITY LIST: YAHOO FINANCE PUBLIC DATA, EXCHANGE-DELAYED (US ≤15 MIN · SGX ≤20 MIN), SERVED THROUGH THE CLUB'S CENTRAL MARKET SERVICE. THE TECHNICAL CHART IS A TRADINGVIEW-HOSTED ADVANCED CHART EMBED (ITS CANDLES AND FEEDS ARE TRADINGVIEW'S OWN: BINANCE CRYPTO QUOTES · US EQUITIES AND ETFS VIA CBOE ONE, 15-MINUTE DELAYED · SGX-LISTED COMPANIES VIA THEIR US OTC ADR QUOTATIONS, USD); EVERY INSTRUMENT IT OFFERS WAS VERIFIED AGAINST THE WIDGET'S FREE FEEDS. THE TICKER, THE THREE LISTS, THE INSTRUMENT DRAWER AND THE SNAPSHOT LADDER REMAIN FIRST-PARTY WIDGETS OF ONE TERMINAL.
+                    WHEN A LIVE FEED CANNOT BE REACHED, THE TERMINAL SHOWS THE LAST VALIDATED REFERENCE SNAPSHOT WITH ITS TRUE OBSERVATION DATE — NEVER INVENTED FIGURES. ALL FIGURES ARE SHOWN FOR INFORMATION AND EDUCATION ONLY, MAY BE DELAYED, AND DO NOT CONSTITUTE INVESTMENT ADVICE. NO GUARANTEE OF COMPLETENESS OR ACCURACY IS OFFERED.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand" aria-label="Tesla Token Club — home">
+                        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                            <g fill="none" stroke="#D7DEE8" stroke-width="3" stroke-linecap="round">
+                                <path d="M 46.3 54.9 A 27 27 0 0 1 7.0 21.9"/>
+                                <path d="M 17.7 9.1 A 27 27 0 0 1 57.0 42.1"/>
+                            </g>
+                            <g fill="#36D9FF">
+                                <circle cx="51.1" cy="51.1" r="3"/><circle cx="12.9" cy="12.9" r="3"/>
+                            </g>
+                            <g fill="#F5F7FA">
+                                <rect x="29.4" y="24" width="5.2" height="22"/>
+                                <polygon points="16,28.6 48,22.6 48,28.4 16,34.4"/>
+                            </g>
+                        </svg>
+                        <span class="brand-text">
+                            <span class="brand-name">TESLA <b>TOKEN CLUB</b></span>
+                            <span class="brand-sub">PHYSICAL ARTIFACT · DIGITAL FRONTIER</span>
+                        </span>
+                    </a>
+                    <p class="fb-copy">Premium physical token art, a private research library and a market education terminal — one membership.</p>
+                    <div class="fb-status">
+                        <span>SYSTEM <b>OPERATIONAL</b></span>
+                        <span>EDITION STATUS <b>PRE-LAUNCH</b></span>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="/index.html">The Artifact</a></li>
+                        <li><a href="/markets.html">Market Terminal</a></li>
+                        <li><a href="/membership.html">Membership</a></li>
+                        <li><a href="/library.html">Research Library</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Club</h4>
+                    <ul>
+                        <li><a href="/register.html">Register</a></li>
+                        <li><a href="/login.html">Member Sign-in</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Notice</h4>
+                    <ul>
+                        <li><a href="/membership.html#faq">Frequently Asked Questions</a></li>
+                        <li><a href="/register.html#consents">Terms &amp; Privacy</a></li>
+                    </ul>
+                    <p class="small muted" style="margin-top:14px">Market data shown on this site is for information and education only, and may be delayed. Nothing here is investment advice.</p>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <span>© 2026 TESLA TOKEN CLUB — provisional identity, pending trademark clearance.</span>
+                <span>Tesla Token Club is an independent project. It is not affiliated with, sponsored by, or endorsed by Tesla, Inc. Market data is provided by third-party services and may be delayed; it is shown for education, not trading advice.</span>
+            </div>
+            <div class="footer-wordmark" aria-hidden="true">TESLA TOKEN CLUB</div>
+        </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>

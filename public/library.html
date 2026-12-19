@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Hub — Tesla Token Club</title>
+    <meta name="description" content="The Tesla Token Club research hub: curated briefings on blockchain and digital assets, US markets and the Singapore Exchange — read entirely inside the platform.">
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="library">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header is-solid" data-header>
+        <div class="header-inner">
+            <a href="/index.html" class="brand" aria-label="Tesla Token Club — home">
+                <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <g fill="none" stroke="#D7DEE8" stroke-width="3" stroke-linecap="round">
+                        <path d="M 46.3 54.9 A 27 27 0 0 1 7.0 21.9"/>
+                        <path d="M 17.7 9.1 A 27 27 0 0 1 57.0 42.1"/>
+                    </g>
+                    <g fill="#36D9FF">
+                        <circle cx="51.1" cy="51.1" r="3"/><circle cx="12.9" cy="12.9" r="3"/>
+                    </g>
+                    <g fill="#F5F7FA">
+                        <rect x="29.4" y="24" width="5.2" height="22"/>
+                        <polygon points="16,28.6 48,22.6 48,28.4 16,34.4"/>
+                    </g>
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name">TESLA <b>TOKEN CLUB</b></span>
+                    <span class="brand-sub">PHYSICAL ARTIFACT · DIGITAL FRONTIER</span>
+                </span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="/index.html" data-nav="home">Artifact</a>
+                <a href="/markets.html" data-nav="markets">Markets</a>
+                <a href="/membership.html" data-nav="membership">Membership</a>
+                <a href="/library.html" data-nav="library">Research</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/login.html" class="btn btn--ghost btn--small" data-auth-login>Sign in</a>
+                <a href="/register.html" class="btn btn--primary btn--small" data-auth-register>Register</a>
+            </div>
+            <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu>
+        <nav aria-label="Mobile">
+            <a href="/index.html"><span class="idx">01</span>Artifact</a>
+            <a href="/markets.html"><span class="idx">02</span>Markets</a>
+            <a href="/membership.html"><span class="idx">03</span>Membership</a>
+            <a href="/library.html"><span class="idx">04</span>Research</a>
+        </nav>
+        <div class="mobile-auth">
+            <a href="/login.html" class="btn btn--outline" data-auth-login>Sign in</a>
+            <a href="/register.html" class="btn btn--primary" data-auth-register>Register</a>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow eyebrow--champagne">Research // TTC-RSH-01</p>
+                <h1 class="display-hero">CLUB RESEARCH<br><span class="accent-champagne">HUB.</span></h1>
+                <p class="lede">Four curated collections — blockchain and digital assets, US markets, the Singapore Exchange and the club's own research notes — written by the club's research desk and read entirely inside the platform.</p>
+                <div class="hero-meta">
+                    <span>FORMAT <b>IN-PLATFORM BRIEFINGS</b></span>
+                    <span>SOURCE <b>CLUB RESEARCH DESK</b></span>
+                    <span>READING <b>NO EXTERNAL LINKS</b></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--tight" style="padding-top:0">
+            <div class="container">
+
+                <!-- Filters: category chips with counts, type, search, sort -->
+                <div class="research-filters frame">
+                    <div class="rf-row">
+                        <div class="library-search rf-grow">
+                            <label class="sr-only" for="lib-search">Search research</label>
+                            <input class="field-input" id="lib-search" type="search" placeholder="Search titles, summaries, tags…" data-lib-search autocomplete="off">
+                        </div>
+                        <div class="field field--inline">
+                            <label class="sr-only" for="lib-sort">Sort</label>
+                            <select class="field-select" id="lib-sort" data-lib-sort>
+                                <option value="newest">Newest first</option>
+                                <option value="oldest">Oldest first</option>
+                                <option value="title">Title A–Z</option>
+                                <option value="shortest">Shortest read first</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="rf-row rf-row--filters">
+                        <div class="library-chips" role="group" aria-label="Filter by collection">
+                            <button class="chip is-active" data-cat="all" type="button">All <i class="chip-count" data-chip-count="all">0</i></button>
+                            <button class="chip" data-cat="blockchain" type="button">Blockchain <i class="chip-count" data-chip-count="blockchain">0</i></button>
+                            <button class="chip" data-cat="us" type="button">US Markets <i class="chip-count" data-chip-count="us">0</i></button>
+                            <button class="chip" data-cat="sgx" type="button">Singapore · SGX <i class="chip-count" data-chip-count="sgx">0</i></button>
+                            <button class="chip" data-cat="club" type="button">Club Research <i class="chip-count" data-chip-count="club">0</i></button>
+                        </div>
+                        <div class="library-chips library-chips--type" role="group" aria-label="Filter by type">
+                            <button class="chip chip--sm is-active" data-type="all" type="button">All types</button>
+                            <button class="chip chip--sm" data-type="primer" type="button">Primers</button>
+                            <button class="chip chip--sm" data-type="briefing" type="button">Briefings</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured briefing -->
+                <div class="library-featured" data-featured hidden>
+                    <div class="lf-mark">TTC · RESEARCH</div>
+                    <div>
+                        <p class="eyebrow eyebrow--champagne">Featured Briefing</p>
+                        <h3 data-f-title>—</h3>
+                        <p data-f-desc>—</p>
+                        <div class="lf-meta">
+                            <span class="badge badge--champagne" data-f-cat>—</span>
+                            <span class="badge" data-f-author>—</span>
+                            <span class="badge" data-f-date>—</span>
+                            <span class="badge" data-f-time>—</span>
+                        </div>
+                    </div>
+                    <div class="lf-actions">
+                        <button class="btn btn--primary" data-f-open type="button">Open Briefing</button>
+                    </div>
+                </div>
+
+                <p class="rf-resultline mono" data-lib-count aria-live="polite"></p>
+
+                <div class="doc-list frame" data-doc-list></div>
+
+                <div class="research-nomatch frame" data-state="lib-nomatch" hidden>
+                    <p class="rn-title mono">NOTHING IN THIS SLICE — YET</p>
+                    <p class="rn-copy">The current collection, type and search settings don't overlap. Widen the filters to see more of the hub.</p>
+                    <button class="btn btn--outline btn--small" data-lib-reset type="button">Reset filters</button>
+                </div>
+
+                <p class="market-attribution" style="margin-top:22px">EVERY BRIEFING IS WRITTEN AND CURATED BY THE CLUB'S RESEARCH DESK AND IS READ INSIDE THE PLATFORM — NO EXTERNAL SITES, NO DOWNLOADS REQUIRED. BRIEFINGS ARE EDUCATIONAL MATERIAL: THEY DESCRIBE HOW MARKETS WORK AND CARRY NO INVESTMENT ADVICE, RECOMMENDATIONS OR PRICE TARGETS.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Briefing reader modal -->
+    <div class="modal-backdrop" data-modal="briefing" role="dialog" aria-modal="true" aria-labelledby="briefing-title">
+        <div class="modal modal--reading">
+            <div class="modal-head">
+                <div>
+                    <p class="eyebrow eyebrow--champagne" data-b-cat>COLLECTION</p>
+                    <h3 class="modal-title" id="briefing-title" data-b-title>—</h3>
+                </div>
+                <button class="modal-close" data-modal-close type="button" aria-label="Close briefing">×</button>
+            </div>
+            <div class="modal-body" data-b-body></div>
+            <div class="modal-actions">
+                <span class="mono small" data-b-meta style="margin-right:auto"></span>
+                <button class="btn btn--outline btn--small" data-modal-close type="button">Close Briefing</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand" aria-label="Tesla Token Club — home">
+                        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                    <g fill="none" stroke="#D7DEE8" stroke-width="3" stroke-linecap="round">
+                        <path d="M 46.3 54.9 A 27 27 0 0 1 7.0 21.9"/>
+                        <path d="M 17.7 9.1 A 27 27 0 0 1 57.0 42.1"/>
+                    </g>
+                    <g fill="#36D9FF">
+                        <circle cx="51.1" cy="51.1" r="3"/><circle cx="12.9" cy="12.9" r="3"/>
+                    </g>
+                    <g fill="#F5F7FA">
+                        <rect x="29.4" y="24" width="5.2" height="22"/>
+                        <polygon points="16,28.6 48,22.6 48,28.4 16,34.4"/>
+                    </g>
+                </svg>
+                        <span class="brand-text">
+                            <span class="brand-name">TESLA <b>TOKEN CLUB</b></span>
+                            <span class="brand-sub">PHYSICAL ARTIFACT · DIGITAL FRONTIER</span>
+                        </span>
+                    </a>
+                    <p class="fb-copy">Premium physical token art, a private research library and a market education terminal — one membership.</p>
+                    <div class="fb-status">
+                        <span>SYSTEM <b>OPERATIONAL</b></span>
+                        <span>EDITION STATUS <b>PRE-LAUNCH</b></span>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="/index.html">The Artifact</a></li>
+                        <li><a href="/markets.html">Market Terminal</a></li>
+                        <li><a href="/membership.html">Membership</a></li>
+                        <li><a href="/library.html">Research Hub</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Club</h4>
+                    <ul>
+                        <li><a href="/register.html">Register</a></li>
+                        <li><a href="/login.html">Member Sign-in</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Notice</h4>
+                    <ul>
+                        <li><a href="/membership.html#faq">Frequently Asked Questions</a></li>
+                        <li><a href="/register.html#consents">Terms &amp; Privacy</a></li>
+                    </ul>
+                    <p class="small muted" style="margin-top:14px">Market data shown on this site is for information and education only, and may be delayed. Nothing here is investment advice.</p>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <span>© 2026 TESLA TOKEN CLUB — provisional identity, pending trademark clearance.</span>
+                <span>Tesla Token Club is an independent project. It is not affiliated with, sponsored by, or endorsed by Tesla, Inc. Market data is provided by third-party services and may be delayed; it is shown for education, not trading advice.</span>
+            </div>
+            <div class="footer-wordmark" aria-hidden="true">TESLA TOKEN CLUB</div>
+        </div>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>

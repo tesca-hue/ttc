@@ -1,0 +1,13 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "builds": [
+        { "src": "public/**", "use": "@vercel/static" },
+        { "src": "app.py", "use": "@vercel/python" }
+    ],
+    "routes": [
+        { "src": "/api/v1/(.*)", "dest": "/app.py" },
+        { "src": "/api/(.*)", "dest": "/app.py" },
+        { "src": "/assets/(.*)", "dest": "/public/assets/$1", "headers": { "Cache-Control": "public, max-age=31536000, immutable" } },
+        { "src": "/(.*)", "dest": "/public/$1" }
+    ]
+}

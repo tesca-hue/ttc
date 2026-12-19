@@ -1,0 +1,11 @@
+# runtime artifacts
+__pycache__/
+*.pyc
+.env
+data/
+.vercel/
+node_modules/
+
+# never commit secrets or dumps
+*.sql.bak
+backup-*.sql
